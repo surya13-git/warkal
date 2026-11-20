@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Support\StoredImage;
 use GdImage;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -24,9 +25,9 @@ final class ImageUploadService
      */
     public const RESPONSIVE_WIDTHS = [640, 1024, 1600];
 
-    public const DEFAULT_QUALITY = 85;
+    public const DEFAULT_QUALITY = 90;
 
-    public const SHARP_QUALITY = 90;
+    public const SHARP_QUALITY = 95;
 
     /**
      * Convert an uploaded image to WebP and store it on the public disk.
@@ -101,6 +102,8 @@ final class ImageUploadService
             return;
         }
 
+        Cache::forget('image_srcset:'.md5((string) $path));
+
         $files = [$path, $thumbnailPath ?? $this->thumbnailPathFor($path)];
 
         foreach (self::RESPONSIVE_WIDTHS as $width) {
@@ -121,30 +124,34 @@ final class ImageUploadService
             return null;
         }
 
-        $disk = Storage::disk(self::DISK);
+        $cacheKey = 'image_srcset:'.md5((string) $path);
 
-        if (! $disk->exists($path)) {
-            return null;
-        }
+        return Cache::remember($cacheKey, now()->addDays(30), function () use ($path): ?string {
+            $disk = Storage::disk(self::DISK);
 
-        $info = @getimagesize($disk->path($path));
-        $mainWidth = is_array($info) ? (int) $info[0] : 0;
-
-        $entries = [];
-
-        foreach (self::RESPONSIVE_WIDTHS as $width) {
-            $variant = Str::replaceLast('.webp', "-{$width}w.webp", $path);
-
-            if ($disk->exists($variant)) {
-                $entries[] = $disk->url($variant).' '.$width.'w';
+            if (! $disk->exists($path)) {
+                return null;
             }
-        }
 
-        if ($mainWidth > 0) {
-            $entries[] = $disk->url($path).' '.$mainWidth.'w';
-        }
+            $info = @getimagesize($disk->path($path));
+            $mainWidth = is_array($info) ? (int) $info[0] : 0;
 
-        return $entries === [] ? null : implode(', ', $entries);
+            $entries = [];
+
+            foreach (self::RESPONSIVE_WIDTHS as $width) {
+                $variant = Str::replaceLast('.webp', "-{$width}w.webp", $path);
+
+                if ($disk->exists($variant)) {
+                    $entries[] = $disk->url($variant).' '.$width.'w';
+                }
+            }
+
+            if ($mainWidth > 0) {
+                $entries[] = $disk->url($path).' '.$mainWidth.'w';
+            }
+
+            return $entries === [] ? null : implode(', ', $entries);
+        });
     }
 
     /**
