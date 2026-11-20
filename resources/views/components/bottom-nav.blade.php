@@ -8,7 +8,7 @@
 @endphp
 
 <nav
-    class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+    class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur pointer-fine:md:hidden"
     aria-label="Navigasi utama"
 >
     <div class="grid grid-cols-4">

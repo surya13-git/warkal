@@ -52,7 +52,7 @@
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
+<body class="min-h-screen pb-[calc(4rem+env(safe-area-inset-bottom))] pointer-fine:md:pb-0">
     <a
         href="#main"
         class="sr-only z-50 rounded-full bg-espresso px-5 py-3 text-sm font-semibold text-cream focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
