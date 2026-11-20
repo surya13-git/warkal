@@ -32,8 +32,13 @@ class SiteSettingRequest extends FormRequest
             'phone' => ['nullable', 'string', 'max:30'],
             'email' => ['nullable', 'email', 'max:120'],
             'instagram' => ['nullable', 'string', 'max:120'],
-            'maps_url' => ['nullable', 'url', 'max:500'],
-            'maps_embed_url' => ['nullable', 'url', 'max:1000'],
+            'maps_url' => ['nullable', 'url', 'starts_with:https://', 'max:500'],
+            'maps_embed_url' => [
+                'nullable',
+                'url',
+                'max:1000',
+                'regex:/^https:\/\/(www\.|maps\.)?google\.com\/maps(\/|\?)/',
+            ],
             'meta_title' => ['nullable', 'string', 'max:160'],
             'meta_description' => ['nullable', 'string', 'max:300'],
             'footer_text' => ['nullable', 'string', 'max:160'],
@@ -65,6 +70,8 @@ class SiteSettingRequest extends FormRequest
         return [
             'hero_image_alt.required' => 'Alt text wajib diisi saat ada foto hero.',
             'closed_note.required' => 'Tulis alasan atau catatan saat mengaktifkan tutup sementara.',
+            'maps_url.starts_with' => 'Tautan lokasi harus dimulai dengan https://.',
+            'maps_embed_url.regex' => 'Tempelkan URL embed resmi Google Maps (https://www.google.com/maps/...).',
         ];
     }
 

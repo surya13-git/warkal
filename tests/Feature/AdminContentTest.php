@@ -310,6 +310,16 @@ class AdminContentTest extends TestCase
         ])->assertSessionHasErrors('closed_note');
     }
 
+    public function test_settings_reject_unsafe_maps_urls(): void
+    {
+        $this->put(route('admin.settings.update'), [
+            'store_name' => 'Warkop Kali Majenang',
+            'address' => 'Majenang',
+            'maps_url' => 'javascript:alert(1)',
+            'maps_embed_url' => 'https://example.com/embed',
+        ])->assertSessionHasErrors(['maps_url', 'maps_embed_url']);
+    }
+
     public function test_admin_can_update_opening_hours(): void
     {
         $days = [];
