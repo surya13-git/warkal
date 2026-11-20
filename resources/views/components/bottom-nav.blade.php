@@ -8,6 +8,7 @@
 @endphp
 
 <nav
+    data-bottom-nav
     class="fixed inset-x-0 bottom-0 z-40 transform-gpu border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] pointer-fine:md:hidden"
     aria-label="Navigasi utama"
 >

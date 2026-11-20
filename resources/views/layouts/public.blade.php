@@ -51,6 +51,26 @@
 
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    {{-- Critical styles so the bottom nav is pinned from the very first paint. --}}
+    <style>
+        [data-bottom-nav] {
+            position: fixed;
+            inset-inline: 0;
+            bottom: 0;
+            z-index: 40;
+            border-top: 1px solid var(--color-line, #e7dccb);
+            background-color: var(--color-paper, #fffdf8);
+            padding-bottom: env(safe-area-inset-bottom);
+            transform: translateZ(0);
+        }
+
+        @media (pointer: fine) and (min-width: 48rem) {
+            [data-bottom-nav] {
+                display: none;
+            }
+        }
+    </style>
 </head>
 <body class="min-h-screen pb-[calc(4rem+env(safe-area-inset-bottom))] pointer-fine:md:pb-0">
     <a
@@ -62,13 +82,13 @@
 
     <x-site-header :profile="$profile" />
 
+    <x-bottom-nav />
+
     <main id="main">
         @yield('content')
     </main>
 
     <x-site-footer :profile="$profile" :hours="$storeHours" :status="$storeStatus" />
-
-    <x-bottom-nav />
 
     <x-structured-data :profile="$profile" :hours="$storeHours" />
 </body>
