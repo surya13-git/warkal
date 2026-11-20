@@ -5,7 +5,7 @@
 
     <div class="mx-auto grid max-w-[1180px] gap-10 px-5 py-12 md:grid-cols-12 md:px-8 md:py-16">
         <div class="md:col-span-5">
-            <p class="font-display text-3xl leading-none">{{ $profile->name }}</p>
+            <p class="font-display text-3xl leading-none" translate="no">{{ $profile->name }}</p>
             <p class="mt-3 max-w-[32ch] text-sm leading-relaxed text-cream/70">
                 {{ $profile->tagline }}
             </p>

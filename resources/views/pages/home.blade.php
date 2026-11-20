@@ -42,7 +42,7 @@
         <div class="mx-auto w-full max-w-[1180px] px-5 pb-10 pt-24 md:px-8 md:pb-16">
             <x-store-status :status="$storeStatus" on-dark class="mt-3" />
 
-            <h1 class="mt-4 max-w-[12ch] font-display text-[clamp(2.75rem,10vw,4.75rem)] leading-[0.95] tracking-[-0.02em]">
+            <h1 class="mt-4 max-w-[12ch] font-display text-[clamp(2.75rem,10vw,4.75rem)] leading-[0.95] tracking-[-0.02em]" translate="no">
                 {{ $profile->name }}
             </h1>
 
