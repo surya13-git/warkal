@@ -47,7 +47,7 @@ final readonly class StoreProfile
         );
     }
 
-    public function whatsappUrl(): ?string
+    public function whatsappUrl(?string $message = null): ?string
     {
         if (blank($this->whatsapp)) {
             return null;
@@ -63,7 +63,11 @@ final readonly class StoreProfile
             $digits = '62'.Str::substr($digits, 1);
         }
 
-        return 'https://wa.me/'.$digits;
+        $url = 'https://wa.me/'.$digits;
+
+        return filled($message)
+            ? $url.'?text='.rawurlencode((string) $message)
+            : $url;
     }
 
     public function instagramUrl(): ?string

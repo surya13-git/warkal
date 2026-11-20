@@ -69,6 +69,23 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | First Admin Account
+    |--------------------------------------------------------------------------
+    |
+    | These values seed the first admin account. Change them before the
+    | first deployment. When the password is empty, the seeder generates
+    | a random password and prints it to the console once.
+    |
+    */
+
+    'admin_seed' => [
+        'name' => env('ADMIN_NAME', 'Admin KopiKali'),
+        'email' => env('ADMIN_EMAIL', 'admin@kopikali.test'),
+        'password' => env('ADMIN_PASSWORD'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Locale Configuration
     |--------------------------------------------------------------------------
     |

@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class AdminUserSeeder extends Seeder
 {
@@ -14,16 +15,26 @@ class AdminUserSeeder extends Seeder
      */
     public function run(): void
     {
-        $email = env('ADMIN_EMAIL', 'admin@kopikali.test');
+        $email = (string) config('app.admin_seed.email');
 
-        User::query()->firstOrCreate(
-            ['email' => $email],
-            [
-                'name' => env('ADMIN_NAME', 'Admin KopiKali'),
-                'password' => env('ADMIN_PASSWORD', 'password'),
-                'role' => User::ROLE_ADMIN,
-                'is_active' => true,
-            ],
-        );
+        if (User::query()->where('email', $email)->exists()) {
+            return;
+        }
+
+        $password = (string) config('app.admin_seed.password');
+
+        if ($password === '') {
+            $password = Str::password(16);
+
+            $this->command?->warn("ADMIN_PASSWORD kosong. Password sementara untuk {$email}: {$password}");
+        }
+
+        User::query()->create([
+            'name' => (string) config('app.admin_seed.name'),
+            'email' => $email,
+            'password' => $password,
+            'role' => User::ROLE_ADMIN,
+            'is_active' => true,
+        ]);
     }
 }
