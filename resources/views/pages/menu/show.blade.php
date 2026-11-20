@@ -1,11 +1,21 @@
 @extends('layouts.public')
 
+@php
+    $image = $menu->image_url;
+    $imageAlt = $menu->image_alt ?: $menu->name;
+@endphp
+
 @section('title', $menu->name.' — '.$profile->name)
 @section('description', $menu->short_description ?: \Illuminate\Support\Str::limit(strip_tags((string) $menu->description), 150))
+@section('ogType', 'article')
+
+@if ($image)
+    @section('ogImage', url($image))
+    @section('ogImageAlt', $imageAlt)
+@endif
 
 @section('content')
     @php
-        $image = $menu->image_url;
         $whatsappUrl = $profile->whatsappUrl(
             $menu->is_available
                 ? "Halo {$profile->name}, saya mau tanya menu {$menu->name}."

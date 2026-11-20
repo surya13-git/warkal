@@ -4,9 +4,11 @@ if (lightbox) {
     const image = lightbox.querySelector('[data-lightbox-image]');
     const caption = lightbox.querySelector('[data-lightbox-caption]');
     const closeButton = lightbox.querySelector('[data-lightbox-close]');
+    let lastTrigger = null;
 
     document.querySelectorAll('[data-lightbox-trigger]').forEach((trigger) => {
         trigger.addEventListener('click', () => {
+            lastTrigger = trigger;
             image.src = trigger.dataset.src ?? '';
             image.alt = trigger.dataset.alt ?? '';
             caption.textContent = trigger.dataset.caption ?? '';
@@ -15,12 +17,21 @@ if (lightbox) {
         });
     });
 
-    closeButton?.addEventListener('click', () => lightbox.close());
+    const closeLightbox = () => {
+        lightbox.close();
+    };
+
+    closeButton?.addEventListener('click', closeLightbox);
 
     lightbox.addEventListener('click', (event) => {
         if (event.target === lightbox) {
-            lightbox.close();
+            closeLightbox();
         }
+    });
+
+    lightbox.addEventListener('close', () => {
+        lastTrigger?.focus();
+        lastTrigger = null;
     });
 }
 

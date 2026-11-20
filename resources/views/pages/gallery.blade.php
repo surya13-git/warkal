@@ -1,7 +1,16 @@
 @extends('layouts.public')
 
+@php
+    $featuredPhoto = $photos->firstWhere('image_url', '!==', null);
+@endphp
+
 @section('title', 'Galeri — '.$profile->name)
 @section('description', 'Foto suasana, minuman, dan detail kecil di '.$profile->name.' Majenang.')
+
+@if ($featuredPhoto)
+    @section('ogImage', url($featuredPhoto->image_url))
+    @section('ogImageAlt', $featuredPhoto->image_alt ?: $featuredPhoto->title ?: 'Foto '.$profile->name)
+@endif
 
 @section('content')
     <section class="mx-auto max-w-[1180px] px-5 py-10 md:px-8 md:py-14">
@@ -36,6 +45,7 @@
                             data-src="{{ $photo->image_url }}"
                             data-alt="{{ $photo->image_alt ?: $photo->title ?: 'Foto '.$profile->name }}"
                             data-caption="{{ $photo->title }}"
+                            aria-label="Buka foto: {{ $photo->image_alt ?: $photo->title ?: 'Foto '.$profile->name }}"
                             class="group block overflow-hidden rounded-2xl bg-line/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-espresso"
                         >
                             <img
@@ -58,6 +68,8 @@
 
     <dialog
         data-lightbox
+        aria-label="Penampil foto galeri"
+        aria-describedby="lightbox-caption"
         class="m-auto w-[calc(100%-2rem)] max-w-4xl bg-transparent p-0 backdrop:bg-espresso/85"
     >
         <div class="relative">
@@ -72,7 +84,7 @@
 
             <img data-lightbox-image src="" alt="" class="max-h-[80svh] w-full rounded-2xl object-contain">
 
-            <p data-lightbox-caption class="mt-3 text-center text-sm text-cream/80"></p>
+            <p id="lightbox-caption" data-lightbox-caption class="mt-3 text-center text-sm text-cream/80"></p>
         </div>
     </dialog>
 @endsection

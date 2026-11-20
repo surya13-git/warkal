@@ -2,6 +2,7 @@
 
 @section('title', 'Halaman tidak ditemukan — '.$profile->name)
 @section('description', 'Halaman yang Anda cari tidak ada.')
+@section('robots', 'noindex, follow')
 
 @section('content')
     <section class="mx-auto flex min-h-[60svh] max-w-[1180px] flex-col justify-center px-5 py-16 md:px-8">
