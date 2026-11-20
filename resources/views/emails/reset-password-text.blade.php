@@ -1,4 +1,4 @@
-Atur ulang password KopiKali
+Atur ulang password Warkop Kali Majenang
 
 Halo {{ $name }},
 

@@ -26,7 +26,7 @@
 
         <div class="mx-auto w-full max-w-[1180px] px-5 pb-10 pt-24 md:px-8 md:pb-16">
             <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-cream/65">
-                {{ \Illuminate\Support\Str::upper($profile->name) }} · MAJENANG
+                {{ \Illuminate\Support\Str::upper($profile->name) }}
             </p>
 
             <x-store-status :status="$storeStatus" on-dark class="mt-3" />

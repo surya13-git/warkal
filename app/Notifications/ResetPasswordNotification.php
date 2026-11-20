@@ -36,7 +36,7 @@ class ResetPasswordNotification extends Notification
         ];
 
         return (new MailMessage)
-            ->subject('Atur ulang password KopiKali')
+            ->subject('Atur ulang password Warkop Kali Majenang')
             ->view('emails.reset-password', $data)
             ->text('emails.reset-password-text', $data);
     }

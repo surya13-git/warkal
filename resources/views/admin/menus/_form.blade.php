@@ -19,7 +19,7 @@
                 name="name"
                 label="Nama menu"
                 :value="$menu->name"
-                placeholder="Kopi Susu KopiKali"
+                placeholder="Kopi Susu Warkop Kali"
                 required
                 :data-slug-source="! $isEdit ? '#field-slug' : null"
             />
@@ -28,7 +28,7 @@
                 name="slug"
                 label="Slug"
                 :value="$menu->slug"
-                placeholder="kopi-susu-kopikali"
+                placeholder="kopi-susu-warkop-kali"
                 hint="Dipakai di URL detail menu."
                 required
             />

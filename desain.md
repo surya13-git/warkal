@@ -1,19 +1,19 @@
-# Desain — KopiKali Website Profil & Menu
+# Desain — Warkop Kali Majenang Website Profil & Menu
 
 **Versi:** 1.0 (Draft Desain)  
 **Tanggal:** 20 November 2026  
-**Produk:** Website profil & menu KopiKali, satu cabang  
+**Produk:** Website profil & menu Warkop Kali Majenang, satu cabang  
 **Ruang lingkup:** Paket Standard (tanpa pemesanan/pembayaran)
 
 ---
 
 ## 1. Arah Desain
 
-KopiKali adalah kedai kopi di Majenang, Cilacap. Desainnya harus terasa seperti **kedai kopi lokal yang punya karakter**, bukan template kafe generik atau dashboard SaaS.
+Warkop Kali Majenang adalah kedai kopi di Majenang, Cilacap. Desainnya harus terasa seperti **kedai kopi lokal yang punya karakter**, bukan template kafe generik atau dashboard SaaS.
 
 Arah yang dipilih: **editorial coffee bar** — foto suasana kedai yang gelap dan hangat, tipografi serif yang besar, kertas krem sebagai latar, dan terakota sebagai satu-satunya warna aksi. Layout dibuat lapang, foto menjadi fokus, dan elemen dekoratif dijaga minimal.
 
-Dua hal yang membuat arah ini spesifik untuk KopiKali:
+Dua hal yang membuat arah ini spesifik untuk Warkop Kali Majenang:
 
 1. **Garis kali** — garis tipis bergelombang sebagai pemisah section, terinspirasi dari kata “Kali”. Dipakai hemat, hanya di bawah hero dan sebelum footer.
 2. **Stempel Majenang** — label lokasi kecil dengan huruf renggang, seperti stempel pada kemasan kopi. Muncul di hero dan footer, bukan di semua section.
@@ -24,7 +24,7 @@ Referensi visual dari pemilik:
 
 ![Referensi halaman menu](public/images/design-reference/menu-reference.jpeg)
 
-> Gambar di atas adalah mockup referensi, bukan aset final. Foto produk dan suasana kedai akan diganti dengan foto asli KopiKali.
+> Gambar di atas adalah mockup referensi, bukan aset final. Foto produk dan suasana kedai akan diganti dengan foto asli Warkop Kali Majenang.
 
 ---
 
@@ -87,7 +87,7 @@ Fallback:
 
 | Token | Ukuran / line-height | Penggunaan |
 |---|---|---|
-| `display-xl` | `clamp(2.75rem, 10vw, 4.75rem)` / `0.95` | Nama “KopiKali” di hero |
+| `display-xl` | `clamp(2.75rem, 10vw, 4.75rem)` / `0.95` | Nama “Warkop Kali Majenang” di hero |
 | `display-lg` | `clamp(2.25rem, 6vw, 3.25rem)` / `1.02` | Judul halaman “Menu” |
 | `heading-2` | `1.75rem` / `1.15` | “Menu Unggulan”, “Galeri” |
 | `heading-3` | `1.125rem` / `1.25` | Nama menu di card |
@@ -141,10 +141,10 @@ Aturan:
 ```
 ┌──────────────────────────────┐
 │  foto bar full-bleed         │
-│  KOPIKALI · MAJENANG         │
+│  WARKOP KALI         │
 │  (•) Buka — sampai 00.00     │
 │                              │
-│  KopiKali                    │
+│  Warkop Kali Majenang                    │
 │  Ngopi santai, cerita panjang│
 │  [ Lihat Menu ] [ WhatsApp ] │
 ├──────────────────────────────┤
@@ -192,13 +192,13 @@ Aturan:
 
 ```
 ┌──────────────────────────────────────────────────────────┐
-│ KOPIKALI      Beranda  Menu  Galeri  Info      [WhatsApp]│
+│ WARKOP KALI      Beranda  Menu  Galeri  Info      [WhatsApp]│
 ├──────────────────────────────────────────────────────────┤
 │                                                          │
 │   foto bar full-bleed, teks di kiri bawah                 │
-│   KOPIKALI · MAJENANG                                    │
+│   WARKOP KALI                                    │
 │   (•) Buka — sampai 00.00                                │
-│   KopiKali                                               │
+│   Warkop Kali Majenang                                               │
 │   Ngopi santai, cerita panjang.                          │
 │   [ Lihat Menu ]  [ WhatsApp ]                           │
 │                                                          │
@@ -214,7 +214,7 @@ Aturan:
 
 ```
 ┌──────────────────────────────────────────────────────────┐
-│ KOPIKALI      Beranda  Menu  Galeri  Info      [WhatsApp]│
+│ WARKOP KALI      Beranda  Menu  Galeri  Info      [WhatsApp]│
 ├──────────────────────────────────────────────────────────┤
 │ Menu                                                     │
 │ [ Cari kopi, camilan... ]                                │
@@ -236,7 +236,7 @@ Aturan:
 
 - Tinggi 72 px, sticky di atas.
 - Latar `cream/90` dengan `backdrop-blur`, border bawah `line`.
-- Wordmark “KopiKali” memakai Fraunces 24 px.
+- Wordmark “Warkop Kali Majenang” memakai Fraunces 24 px.
 - Link: 14 px, weight 500, warna `espresso-soft`; aktif `espresso` + garis bawah 2 px terracotta.
 - Tombol WhatsApp di kanan: pill outline espresso, ikon WhatsApp.
 - Mobile: top navigation diganti bottom navigation.
@@ -336,7 +336,7 @@ Aturan:
 
 | Elemen | Contoh |
 |---|---|
-| Label lokasi | `KOPIKALI · MAJENANG` |
+| Label lokasi | `WARKOP KALI` |
 | Tagline | `Ngopi santai, cerita panjang.` |
 | Tombol utama | `Lihat Menu` |
 | Tombol sekunder | `WhatsApp` |
@@ -349,13 +349,13 @@ Aturan:
 | Menu habis | `Habis` |
 | Info | `Datang dan ngopi langsung` |
 | Alamat | `PQ24+V39, Cigobang, Jenang, Kec. Majenang, Kabupaten Cilacap, Jawa Tengah 53257` |
-| Footer | `KopiKali — Majenang, Cilacap.` |
+| Footer | `Warkop Kali Majenang — Cilacap.` |
 
 **Contoh data menu untuk prototipe:**
 
 | Menu | Harga | Kategori | Badge |
 |---|---|---|---|
-| Kopi Susu KopiKali | Rp 18.000 | Kopi | Best Seller |
+| Kopi Susu Warkop Kali | Rp 18.000 | Kopi | Best Seller |
 | Cafe Latte | Rp 22.000 | Kopi | — |
 | Americano | Rp 15.000 | Kopi | — |
 | Espresso | Rp 12.000 | Kopi | — |
@@ -426,7 +426,7 @@ Tambahkan token ke `resources/css/app.css`:
 <section class="relative isolate min-h-[78svh] overflow-hidden bg-espresso text-cream">
     <img
         src="{{ asset('images/hero-bar.webp') }}"
-        alt="Suasana bar KopiKali dengan lampu gantung dan mesin espresso"
+        alt="Suasana bar Warkop Kali Majenang dengan lampu gantung dan mesin espresso"
         class="absolute inset-0 -z-10 h-full w-full object-cover"
         fetchpriority="high"
     >
@@ -434,7 +434,7 @@ Tambahkan token ke `resources/css/app.css`:
 
     <div class="mx-auto flex min-h-[78svh] max-w-[1180px] flex-col justify-end px-5 pb-8 pt-24 md:px-8 md:pb-14">
         <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-cream/65">
-            KOPIKALI · MAJENANG
+            WARKOP KALI
         </p>
 
         <span class="mt-3 inline-flex w-fit items-center gap-2 rounded-full bg-leaf px-3 py-1.5 text-xs font-semibold text-white">
@@ -443,7 +443,7 @@ Tambahkan token ke `resources/css/app.css`:
         </span>
 
         <h1 class="mt-4 font-display text-[clamp(2.75rem,10vw,4.75rem)] leading-[0.95] tracking-[-0.02em]">
-            KopiKali
+            Warkop Kali Majenang
         </h1>
 
         <p class="mt-2 max-w-[26ch] text-base leading-relaxed text-cream/80 md:text-lg">
@@ -564,7 +564,7 @@ Tambahkan token ke `resources/css/app.css`:
 
 ### Do
 
-- Gunakan foto asli KopiKali; utamakan suasana bar, produk, dan detail seperti cangkir atau biji kopi.
+- Gunakan foto asli Warkop Kali Majenang; utamakan suasana bar, produk, dan detail seperti cangkir atau biji kopi.
 - Beri ruang kosong yang cukup di sekitar judul dan foto.
 - Gunakan terracotta hanya untuk aksi dan harga.
 - Pertahankan satu set ikon garis (Lucide) dengan ketebalan konsisten.

@@ -18,10 +18,10 @@ class MenuSeeder extends Seeder
         $menus = [
             [
                 'category' => 'kopi',
-                'name' => 'Kopi Susu KopiKali',
-                'slug' => 'kopi-susu-kopikali',
+                'name' => 'Kopi Susu Warkop Kali',
+                'slug' => 'kopi-susu-warkop-kali',
                 'short_description' => 'Espresso, susu segar, dan gula aren.',
-                'description' => 'Kopi susu andalan KopiKali: espresso pekat, susu segar, dan manis gula aren yang tidak berlebihan.',
+                'description' => 'Kopi susu andalan Warkop Kali Majenang: espresso pekat, susu segar, dan manis gula aren yang tidak berlebihan.',
                 'price' => 18000,
                 'is_featured' => true,
                 'sort_order' => 1,

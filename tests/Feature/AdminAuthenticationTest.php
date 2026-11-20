@@ -30,7 +30,7 @@ class AdminAuthenticationTest extends TestCase
     public function test_active_admin_can_log_in(): void
     {
         $admin = User::factory()->create([
-            'email' => 'admin@kopikali.test',
+            'email' => 'admin@warkopkali.test',
             'password' => 'password',
         ]);
 
@@ -45,7 +45,7 @@ class AdminAuthenticationTest extends TestCase
     public function test_inactive_admin_cannot_log_in(): void
     {
         $admin = User::factory()->inactive()->create([
-            'email' => 'nonaktif@kopikali.test',
+            'email' => 'nonaktif@warkopkali.test',
             'password' => 'password',
         ]);
 
@@ -63,7 +63,7 @@ class AdminAuthenticationTest extends TestCase
     public function test_login_fails_with_wrong_password(): void
     {
         $admin = User::factory()->create([
-            'email' => 'admin@kopikali.test',
+            'email' => 'admin@warkopkali.test',
             'password' => 'password',
         ]);
 
@@ -80,7 +80,7 @@ class AdminAuthenticationTest extends TestCase
     public function test_login_is_rate_limited_after_five_attempts(): void
     {
         $admin = User::factory()->create([
-            'email' => 'admin@kopikali.test',
+            'email' => 'admin@warkopkali.test',
             'password' => 'password',
         ]);
 
@@ -126,7 +126,7 @@ class AdminAuthenticationTest extends TestCase
         Notification::fake();
 
         $this->from(route('admin.password.request'))
-            ->post(route('admin.password.email'), ['email' => 'tidak-ada@kopikali.test'])
+            ->post(route('admin.password.email'), ['email' => 'tidak-ada@warkopkali.test'])
             ->assertRedirect(route('admin.password.request'))
             ->assertSessionHas('status');
 
@@ -137,7 +137,7 @@ class AdminAuthenticationTest extends TestCase
     {
         Notification::fake();
 
-        $admin = User::factory()->create(['email' => 'admin@kopikali.test']);
+        $admin = User::factory()->create(['email' => 'admin@warkopkali.test']);
 
         $this->post(route('admin.password.email'), ['email' => $admin->email])
             ->assertSessionHas('status');
@@ -149,7 +149,7 @@ class AdminAuthenticationTest extends TestCase
     {
         Notification::fake();
 
-        $admin = User::factory()->inactive()->create(['email' => 'nonaktif@kopikali.test']);
+        $admin = User::factory()->inactive()->create(['email' => 'nonaktif@warkopkali.test']);
 
         $this->post(route('admin.password.email'), ['email' => $admin->email])
             ->assertSessionHas('status');
@@ -161,7 +161,7 @@ class AdminAuthenticationTest extends TestCase
     {
         Notification::fake();
 
-        $admin = User::factory()->create(['email' => 'admin@kopikali.test']);
+        $admin = User::factory()->create(['email' => 'admin@warkopkali.test']);
 
         $this->post(route('admin.password.email'), ['email' => $admin->email]);
         $this->post(route('admin.password.email'), ['email' => $admin->email]);
@@ -171,7 +171,7 @@ class AdminAuthenticationTest extends TestCase
 
     public function test_reset_password_page_renders_with_token(): void
     {
-        $this->get(route('admin.password.reset', ['token' => 'token-contoh', 'email' => 'admin@kopikali.test']))
+        $this->get(route('admin.password.reset', ['token' => 'token-contoh', 'email' => 'admin@warkopkali.test']))
             ->assertOk()
             ->assertSee('token-contoh', false)
             ->assertSeeText('Atur ulang password');
@@ -180,7 +180,7 @@ class AdminAuthenticationTest extends TestCase
     public function test_admin_can_reset_password_with_a_valid_token(): void
     {
         $admin = User::factory()->create([
-            'email' => 'admin@kopikali.test',
+            'email' => 'admin@warkopkali.test',
             'password' => 'password-lama',
         ]);
 
@@ -199,7 +199,7 @@ class AdminAuthenticationTest extends TestCase
     public function test_reset_token_can_only_be_used_once(): void
     {
         $admin = User::factory()->create([
-            'email' => 'admin@kopikali.test',
+            'email' => 'admin@warkopkali.test',
             'password' => 'password-lama',
         ]);
 
@@ -222,7 +222,7 @@ class AdminAuthenticationTest extends TestCase
     public function test_reset_password_rejects_an_invalid_token(): void
     {
         $admin = User::factory()->create([
-            'email' => 'admin@kopikali.test',
+            'email' => 'admin@warkopkali.test',
             'password' => 'password-lama',
         ]);
 
@@ -241,7 +241,7 @@ class AdminAuthenticationTest extends TestCase
     public function test_inactive_admin_cannot_reset_password_even_with_a_valid_token(): void
     {
         $admin = User::factory()->inactive()->create([
-            'email' => 'nonaktif@kopikali.test',
+            'email' => 'nonaktif@warkopkali.test',
             'password' => 'password-lama',
         ]);
 
@@ -261,7 +261,7 @@ class AdminAuthenticationTest extends TestCase
 
     public function test_reset_email_is_rendered_and_sent(): void
     {
-        $admin = User::factory()->create(['email' => 'admin@kopikali.test']);
+        $admin = User::factory()->create(['email' => 'admin@warkopkali.test']);
 
         $this->post(route('admin.password.email'), ['email' => $admin->email])
             ->assertSessionHas('status');
@@ -272,7 +272,7 @@ class AdminAuthenticationTest extends TestCase
     public function test_reset_password_requires_a_minimum_length(): void
     {
         $admin = User::factory()->create([
-            'email' => 'admin@kopikali.test',
+            'email' => 'admin@warkopkali.test',
             'password' => 'password-lama',
         ]);
 

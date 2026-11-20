@@ -28,7 +28,7 @@ class PublicPagesTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSeeText('Menu Unggulan')
-            ->assertSeeText('Kopi Susu KopiKali')
+            ->assertSeeText('Kopi Susu Warkop Kali')
             ->assertSeeText('Buka — sampai 00.00');
     }
 
@@ -45,7 +45,7 @@ class PublicPagesTest extends TestCase
     {
         $this->get(route('menu.index'))
             ->assertOk()
-            ->assertSeeText('Kopi Susu KopiKali')
+            ->assertSeeText('Kopi Susu Warkop Kali')
             ->assertSeeText('Matcha Latte')
             ->assertSeeText('Pisang Goreng')
             ->assertSee('aria-label="Kategori menu"', false);
@@ -77,11 +77,11 @@ class PublicPagesTest extends TestCase
 
     public function test_menu_detail_page_shows_price_and_description(): void
     {
-        $menu = Menu::query()->where('slug', 'kopi-susu-kopikali')->firstOrFail();
+        $menu = Menu::query()->where('slug', 'kopi-susu-warkop-kali')->firstOrFail();
 
         $this->get(route('menu.show', $menu))
             ->assertOk()
-            ->assertSeeText('Kopi Susu KopiKali')
+            ->assertSeeText('Kopi Susu Warkop Kali')
             ->assertSeeText('Rp 18.000')
             ->assertSeeText('Espresso, susu segar, dan gula aren.');
     }

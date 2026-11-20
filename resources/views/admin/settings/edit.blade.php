@@ -56,8 +56,8 @@
                 <x-admin.field name="plus_code" label="Plus code" :value="$value(SiteSetting::PLUS_CODE)" placeholder="PQ24+V39" />
                 <x-admin.field name="whatsapp" label="WhatsApp" :value="$value(SiteSetting::WHATSAPP)" placeholder="0812-3456-7890" hint="Nomor lokal 08xx otomatis diubah ke format internasional." />
                 <x-admin.field name="phone" label="Telepon" :value="$value(SiteSetting::PHONE)" placeholder="0280 123456" hint="Opsional." />
-                <x-admin.field name="email" type="email" label="Email" :value="$value(SiteSetting::EMAIL)" placeholder="halo@kopikali.id" hint="Opsional." />
-                <x-admin.field name="instagram" label="Instagram" :value="$value(SiteSetting::INSTAGRAM)" placeholder="@kopikali" hint="Username atau URL lengkap." />
+                <x-admin.field name="email" type="email" label="Email" :value="$value(SiteSetting::EMAIL)" placeholder="halo@warkopkali.id" hint="Opsional." />
+                <x-admin.field name="instagram" label="Instagram" :value="$value(SiteSetting::INSTAGRAM)" placeholder="@warkopkali" hint="Username atau URL lengkap." />
                 <x-admin.field name="maps_url" type="url" label="Link Google Maps" :value="$value(SiteSetting::MAPS_URL)" placeholder="https://maps.app.goo.gl/..." />
             </div>
 

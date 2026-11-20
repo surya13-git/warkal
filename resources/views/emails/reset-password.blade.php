@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Atur ulang password KopiKali</title>
+    <title>Atur ulang password Warkop Kali Majenang</title>
 </head>
 <body style="margin:0;padding:0;background-color:#f8f3e9;font-family:'Plus Jakarta Sans',Arial,Helvetica,sans-serif;color:#2b1d16;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f8f3e9;">
@@ -13,7 +13,7 @@
                     <tr>
                         <td style="padding:32px;">
                             <p style="margin:0 0 24px;font-family:Georgia,'Times New Roman',serif;font-size:24px;color:#2b1d16;">
-                                KopiKali
+                                Warkop Kali Majenang
                             </p>
 
                             <h1 style="margin:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.2;color:#2b1d16;">

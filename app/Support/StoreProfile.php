@@ -34,7 +34,7 @@ final readonly class StoreProfile
         $settings = SiteSetting::query()->pluck('value', 'key');
 
         return new self(
-            name: (string) ($settings[SiteSetting::STORE_NAME] ?? 'KopiKali'),
+            name: (string) ($settings[SiteSetting::STORE_NAME] ?? 'Warkop Kali Majenang'),
             tagline: (string) ($settings[SiteSetting::TAGLINE] ?? 'Ngopi santai, cerita panjang.'),
             address: (string) ($settings[SiteSetting::ADDRESS] ?? ''),
             plusCode: $settings[SiteSetting::PLUS_CODE] ?? null,
@@ -44,7 +44,7 @@ final readonly class StoreProfile
             instagram: $settings[SiteSetting::INSTAGRAM] ?? null,
             mapsUrl: $settings[SiteSetting::MAPS_URL] ?? null,
             mapsEmbedUrl: $settings[SiteSetting::MAPS_EMBED_URL] ?? null,
-            metaTitle: (string) ($settings[SiteSetting::META_TITLE] ?? 'KopiKali'),
+            metaTitle: (string) ($settings[SiteSetting::META_TITLE] ?? 'Warkop Kali Majenang'),
             metaDescription: (string) ($settings[SiteSetting::META_DESCRIPTION] ?? ''),
             aboutText: $settings[SiteSetting::ABOUT_TEXT] ?? null,
             heroImagePath: $settings[SiteSetting::HERO_IMAGE_PATH] ?? null,

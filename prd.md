@@ -1,15 +1,15 @@
-# PRD — KopiKali Website Profil & Menu (Paket Standard)
+# PRD — Warkop Kali Majenang Website Profil & Menu (Paket Standard)
 
 ## 1. Informasi Dokumen
 
 | Item | Keterangan |
 |---|---|
-| Nama Produk | KopiKali — Website Profil & Menu |
+| Nama Produk | Warkop Kali Majenang — Website Profil & Menu |
 | Paket | Standard |
 | Versi | 1.0 |
 | Tanggal | 20 November 2026 |
 | Status | Final Draft — siap implementasi |
-| Pemilik Produk | Pemilik KopiKali |
+| Pemilik Produk | Pemilik Warkop Kali Majenang |
 | Platform | Website responsif (Android & iOS) |
 | Bahasa | Bahasa Indonesia |
 | Teknologi | Laravel 13, PHP 8.3, Tailwind CSS 4, Vite 8 |
@@ -18,7 +18,7 @@
 
 | Item | Keterangan |
 |---|---|
-| Nama Kedai | KopiKali |
+| Nama Kedai | Warkop Kali Majenang |
 | Alamat | PQ24+V39, Cigobang, Jenang, Kec. Majenang, Kabupaten Cilacap, Jawa Tengah 53257 |
 | Plus Code | PQ24+V39 |
 | Tautan Maps | https://www.google.com/maps/search/?api=1&query=PQ24%2BV39%2C%20Cigobang%2C%20Jenang%2C%20Kec.%20Majenang%2C%20Kabupaten%20Cilacap%2C%20Jawa%20Tengah%2053257 |
@@ -41,7 +41,7 @@ Catatan: `00.00` berarti kedai tutup tepat tengah malam, bukan buka 24 jam.
 
 ## 2. Ringkasan Eksekutif
 
-KopiKali membutuhkan website resmi yang menampilkan profil kedai, menu, harga, galeri, jam buka, lokasi, dan kontak. Website menjadi sumber informasi utama bagi pelanggan dan dikelola sendiri oleh admin melalui panel admin.
+Warkop Kali Majenang membutuhkan website resmi yang menampilkan profil kedai, menu, harga, galeri, jam buka, lokasi, dan kontak. Website menjadi sumber informasi utama bagi pelanggan dan dikelola sendiri oleh admin melalui panel admin.
 
 Paket Standard berfokus pada **informasi dan katalog menu**. Tidak ada pemesanan online, pembayaran, pengantaran, atau laporan transaksi pada paket ini.
 
@@ -57,7 +57,7 @@ Paket Standard berfokus pada **informasi dan katalog menu**. Tidak ada pemesanan
 
 ### 4.1 Tujuan
 
-- Menyediakan satu sumber informasi resmi tentang KopiKali.
+- Menyediakan satu sumber informasi resmi tentang Warkop Kali Majenang.
 - Memudahkan pelanggan melihat menu, harga, foto, dan status ketersediaan.
 - Meningkatkan kunjungan ke kedai dan interaksi melalui WhatsApp.
 - Memungkinkan admin memperbarui konten dalam hitungan menit.
@@ -189,7 +189,7 @@ Jumlah akun admin dibatasi maksimal **5 akun aktif**. Semua akun menggunakan rol
 - Rate limit: maksimal 1 permintaan per 60 detik per email/IP.
 - Token kedaluwarsa atau tidak valid menampilkan pesan yang jelas.
 - Hanya akun admin aktif yang dapat mereset password.
-- Email dikirim dalam Bahasa Indonesia dengan nama pengirim KopiKali.
+- Email dikirim dalam Bahasa Indonesia dengan nama pengirim Warkop Kali Majenang.
 
 ### 8.5 Upload & Konversi Gambar
 

@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => env('APP_NAME', 'Warkop Kali Majenang'),
 
     /*
     |--------------------------------------------------------------------------
@@ -79,8 +79,8 @@ return [
     */
 
     'admin_seed' => [
-        'name' => env('ADMIN_NAME', 'Admin KopiKali'),
-        'email' => env('ADMIN_EMAIL', 'admin@kopikali.test'),
+        'name' => env('ADMIN_NAME', 'Admin Warkop Kali'),
+        'email' => env('ADMIN_EMAIL', 'admin@warkopkali.test'),
         'password' => env('ADMIN_PASSWORD'),
     ],
 

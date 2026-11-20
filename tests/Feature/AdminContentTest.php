@@ -26,7 +26,7 @@ class AdminContentTest extends TestCase
 
         Storage::fake('public');
 
-        $this->admin = User::factory()->create(['email' => 'admin@kopikali.test']);
+        $this->admin = User::factory()->create(['email' => 'admin@warkopkali.test']);
         $this->actingAs($this->admin);
     }
 
@@ -273,7 +273,7 @@ class AdminContentTest extends TestCase
     public function test_admin_can_update_settings_and_upload_webp_brand_images(): void
     {
         $this->put(route('admin.settings.update'), [
-            'store_name' => 'KopiKali',
+            'store_name' => 'Warkop Kali Majenang',
             'tagline' => 'Ngopi santai.',
             'address' => 'Majenang, Cilacap',
             'whatsapp' => '0812-3456-7890',
@@ -304,7 +304,7 @@ class AdminContentTest extends TestCase
     public function test_temporary_closure_requires_a_note(): void
     {
         $this->put(route('admin.settings.update'), [
-            'store_name' => 'KopiKali',
+            'store_name' => 'Warkop Kali Majenang',
             'address' => 'Majenang',
             'is_temporarily_closed' => '1',
         ])->assertSessionHasErrors('closed_note');
@@ -357,13 +357,13 @@ class AdminContentTest extends TestCase
 
         $this->post(route('admin.accounts.store'), [
             'name' => 'Admin Baru',
-            'email' => 'baru@kopikali.test',
+            'email' => 'baru@warkopkali.test',
             'password' => 'password-baru',
             'password_confirmation' => 'password-baru',
             'is_active' => '1',
         ])->assertSessionHasErrors('is_active');
 
-        $this->assertDatabaseMissing('users', ['email' => 'baru@kopikali.test']);
+        $this->assertDatabaseMissing('users', ['email' => 'baru@warkopkali.test']);
     }
 
     public function test_admin_cannot_deactivate_their_own_account(): void
