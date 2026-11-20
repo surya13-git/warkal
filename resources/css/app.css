@@ -25,10 +25,18 @@
 }
 
 @layer base {
+    html {
+        color-scheme: light;
+    }
+
     body {
         @apply bg-cream font-sans text-espresso antialiased;
         touch-action: manipulation;
         -webkit-tap-highlight-color: rgba(43, 29, 22, 0.08);
+    }
+
+    h1, h2, h3 {
+        scroll-margin-top: 6rem;
     }
 
     @media (pointer: fine) {

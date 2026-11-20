@@ -16,7 +16,7 @@
     </div>
 
     @if (session('status'))
-        <div class="mt-6 rounded-card border border-leaf/25 bg-leaf/10 px-4 py-3 text-sm leading-relaxed text-leaf" role="status">
+        <div class="mt-6 rounded-card border border-leaf/25 bg-leaf/10 px-4 py-3 text-sm leading-relaxed text-leaf" role="status" aria-live="polite">
             {{ session('status') }}
         </div>
     @endif
