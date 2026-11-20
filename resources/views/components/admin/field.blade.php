@@ -11,6 +11,26 @@
 @php
     $id = 'field-'.str_replace(['[', ']', '.'], '-', $name);
     $hasError = $errors->has($name);
+
+    $autocomplete = match (true) {
+        $type === 'email' => 'email',
+        in_array($name, ['whatsapp', 'phone'], true) => 'tel',
+        $type === 'password' => 'current-password',
+        str_contains($name, 'name') => 'name',
+        default => 'off',
+    };
+
+    $inputmode = match (true) {
+        $type === 'email' => 'email',
+        in_array($name, ['whatsapp', 'phone'], true) => 'tel',
+        $type === 'number' || str_contains($name, 'price') => 'numeric',
+        $type === 'url' => 'url',
+        default => null,
+    };
+
+    $spellcheck = in_array($type, ['email', 'url'], true) || str_contains($name, 'slug')
+        ? 'false'
+        : null;
 @endphp
 
 <div>
@@ -28,6 +48,9 @@
         type="{{ $type }}"
         name="{{ $name }}"
         value="{{ old($name, $value) }}"
+        autocomplete="{{ $autocomplete }}"
+        @if ($inputmode) inputmode="{{ $inputmode }}" @endif
+        @if ($spellcheck !== null) spellcheck="{{ $spellcheck }}" @endif
         @if ($placeholder) placeholder="{{ $placeholder }}" @endif
         @required($required)
         @class([
