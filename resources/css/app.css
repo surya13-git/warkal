@@ -29,6 +29,10 @@
         color-scheme: light;
     }
 
+    select {
+        @apply bg-paper text-espresso;
+    }
+
     body {
         @apply bg-cream font-sans text-espresso antialiased;
         touch-action: manipulation;
