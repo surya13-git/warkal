@@ -65,10 +65,12 @@ class SeoController extends Controller
                 ]);
             });
 
-        return response()->view('sitemap', [
+        $xml = view('sitemap', [
             'urls' => $urls->all(),
             'lastModified' => $lastModified?->toIso8601String(),
-        ], 200, [
+        ])->render();
+
+        return response('<?xml version="1.0" encoding="UTF-8"?>'."\n".$xml, 200, [
             'Content-Type' => 'application/xml; charset=utf-8',
         ]);
     }
