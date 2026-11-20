@@ -1,0 +1,168 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Category;
+use App\Models\Gallery;
+use App\Models\Menu;
+use App\Models\SiteSetting;
+use Carbon\CarbonImmutable;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class PublicPagesTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed();
+
+        $this->travelTo(CarbonImmutable::parse('2026-11-20 10:00:00', 'Asia/Jakarta'));
+    }
+
+    public function test_home_page_shows_featured_menu_and_opening_status(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSeeText('Menu Unggulan')
+            ->assertSeeText('Kopi Susu KopiKali')
+            ->assertSeeText('Buka — sampai 00.00');
+    }
+
+    public function test_home_page_has_an_empty_state_when_there_are_no_menus(): void
+    {
+        Menu::query()->delete();
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSeeText('Menu sedang disiapkan.');
+    }
+
+    public function test_menu_page_lists_all_menus_and_categories(): void
+    {
+        $this->get(route('menu.index'))
+            ->assertOk()
+            ->assertSeeText('Kopi Susu KopiKali')
+            ->assertSeeText('Matcha Latte')
+            ->assertSeeText('Pisang Goreng')
+            ->assertSee('aria-label="Kategori menu"', false);
+    }
+
+    public function test_menu_page_can_be_filtered_by_category(): void
+    {
+        $this->get(route('menu.index', ['kategori' => 'camilan']))
+            ->assertOk()
+            ->assertSeeText('Pisang Goreng')
+            ->assertSeeText('Kentang Goreng')
+            ->assertDontSeeText('Americano');
+    }
+
+    public function test_menu_page_can_be_searched_by_name_and_description(): void
+    {
+        $this->get(route('menu.index', ['q' => 'matcha']))
+            ->assertOk()
+            ->assertSeeText('Matcha Latte')
+            ->assertDontSeeText('Americano');
+    }
+
+    public function test_menu_search_shows_an_empty_state(): void
+    {
+        $this->get(route('menu.index', ['q' => 'tidak-ada-menu-ini']))
+            ->assertOk()
+            ->assertSeeText('Menu tidak ditemukan.');
+    }
+
+    public function test_menu_detail_page_shows_price_and_description(): void
+    {
+        $menu = Menu::query()->where('slug', 'kopi-susu-kopikali')->firstOrFail();
+
+        $this->get(route('menu.show', $menu))
+            ->assertOk()
+            ->assertSeeText('Kopi Susu KopiKali')
+            ->assertSeeText('Rp 18.000')
+            ->assertSeeText('Espresso, susu segar, dan gula aren.');
+    }
+
+    public function test_sold_out_menu_detail_remains_accessible(): void
+    {
+        $menu = Menu::query()->where('slug', 'americano')->firstOrFail();
+        $menu->update(['is_available' => false]);
+
+        $this->get(route('menu.show', $menu))
+            ->assertOk()
+            ->assertSeeText('Sedang habis');
+    }
+
+    public function test_menu_from_an_inactive_category_is_not_found(): void
+    {
+        $category = Category::query()->where('slug', 'camilan')->firstOrFail();
+        $category->update(['is_active' => false]);
+
+        $menu = Menu::query()->where('slug', 'pisang-goreng')->firstOrFail();
+
+        $this->get(route('menu.show', $menu))->assertNotFound();
+    }
+
+    public function test_gallery_page_shows_an_empty_state_without_photos(): void
+    {
+        $this->get(route('gallery'))
+            ->assertOk()
+            ->assertSeeText('Belum ada foto.');
+    }
+
+    public function test_gallery_page_lists_active_photos_only(): void
+    {
+        Gallery::factory()->create([
+            'title' => 'Suasana bar',
+            'image_path' => 'galleries/bar.webp',
+            'is_active' => true,
+        ]);
+
+        Gallery::factory()->create([
+            'title' => 'Foto tersembunyi',
+            'image_path' => 'galleries/hidden.webp',
+            'is_active' => false,
+        ]);
+
+        $this->get(route('gallery'))
+            ->assertOk()
+            ->assertSee('bar.webp', false)
+            ->assertDontSee('hidden.webp', false);
+    }
+
+    public function test_info_page_shows_address_and_opening_hours(): void
+    {
+        $this->get(route('info'))
+            ->assertOk()
+            ->assertSeeText('PQ24+V39')
+            ->assertSeeText('Jam buka')
+            ->assertSeeText('Senin')
+            ->assertSeeText('Minggu');
+    }
+
+    public function test_whatsapp_button_is_hidden_when_no_number_is_configured(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee('wa.me');
+    }
+
+    public function test_whatsapp_button_uses_indonesian_country_code(): void
+    {
+        SiteSetting::put(SiteSetting::WHATSAPP, '0812-3456-7890');
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('https://wa.me/6281234567890', false);
+    }
+
+    public function test_unknown_page_uses_the_custom_not_found_page(): void
+    {
+        $this->get('/halaman-yang-tidak-ada')
+            ->assertNotFound()
+            ->assertSeeText('Halaman ini tidak ada.');
+    }
+}

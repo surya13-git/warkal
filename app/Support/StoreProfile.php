@@ -1,0 +1,93 @@
+<?php
+
+namespace App\Support;
+
+use App\Models\SiteSetting;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+
+final readonly class StoreProfile
+{
+    public function __construct(
+        public string $name,
+        public string $tagline,
+        public string $address,
+        public ?string $plusCode,
+        public ?string $whatsapp,
+        public ?string $instagram,
+        public ?string $mapsUrl,
+        public ?string $mapsEmbedUrl,
+        public string $metaTitle,
+        public string $metaDescription,
+        public ?string $aboutText,
+        public ?string $heroImagePath,
+        public ?string $heroImageAlt,
+        public ?string $logoPath,
+    ) {}
+
+    public static function fromSettings(): self
+    {
+        $settings = SiteSetting::query()->pluck('value', 'key');
+
+        return new self(
+            name: (string) ($settings[SiteSetting::STORE_NAME] ?? 'KopiKali'),
+            tagline: (string) ($settings[SiteSetting::TAGLINE] ?? 'Ngopi santai, cerita panjang.'),
+            address: (string) ($settings[SiteSetting::ADDRESS] ?? ''),
+            plusCode: $settings[SiteSetting::PLUS_CODE] ?? null,
+            whatsapp: $settings[SiteSetting::WHATSAPP] ?? null,
+            instagram: $settings[SiteSetting::INSTAGRAM] ?? null,
+            mapsUrl: $settings[SiteSetting::MAPS_URL] ?? null,
+            mapsEmbedUrl: $settings[SiteSetting::MAPS_EMBED_URL] ?? null,
+            metaTitle: (string) ($settings[SiteSetting::META_TITLE] ?? 'KopiKali'),
+            metaDescription: (string) ($settings[SiteSetting::META_DESCRIPTION] ?? ''),
+            aboutText: $settings[SiteSetting::ABOUT_TEXT] ?? null,
+            heroImagePath: $settings[SiteSetting::HERO_IMAGE_PATH] ?? null,
+            heroImageAlt: $settings[SiteSetting::HERO_IMAGE_ALT] ?? null,
+            logoPath: $settings[SiteSetting::LOGO_PATH] ?? null,
+        );
+    }
+
+    public function whatsappUrl(): ?string
+    {
+        if (blank($this->whatsapp)) {
+            return null;
+        }
+
+        $digits = preg_replace('/\D+/', '', $this->whatsapp) ?? '';
+
+        if ($digits === '') {
+            return null;
+        }
+
+        if (str_starts_with($digits, '0')) {
+            $digits = '62'.Str::substr($digits, 1);
+        }
+
+        return 'https://wa.me/'.$digits;
+    }
+
+    public function instagramUrl(): ?string
+    {
+        if (blank($this->instagram)) {
+            return null;
+        }
+
+        return Str::startsWith($this->instagram, ['http://', 'https://'])
+            ? $this->instagram
+            : 'https://instagram.com/'.ltrim($this->instagram, '@');
+    }
+
+    public function heroImageUrl(): ?string
+    {
+        return filled($this->heroImagePath)
+            ? Storage::disk('public')->url($this->heroImagePath)
+            : null;
+    }
+
+    public function logoUrl(): ?string
+    {
+        return filled($this->logoPath)
+            ? Storage::disk('public')->url($this->logoPath)
+            : null;
+    }
+}

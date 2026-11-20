@@ -1,0 +1,76 @@
+@props(['name'])
+
+<svg {{ $attributes->merge([
+    'viewBox' => '0 0 24 24',
+    'fill' => 'none',
+    'stroke' => 'currentColor',
+    'stroke-width' => '1.75',
+    'stroke-linecap' => 'round',
+    'stroke-linejoin' => 'round',
+    'aria-hidden' => 'true',
+]) }}>
+    @switch($name)
+        @case('home')
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <path d="M9 22V12h6v10" />
+            @break
+
+        @case('coffee')
+            <path d="M10 2v2" />
+            <path d="M14 2v2" />
+            <path d="M6 2v2" />
+            <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />
+            @break
+
+        @case('image')
+            <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+            <circle cx="9" cy="9" r="2" />
+            <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+            @break
+
+        @case('map-pin')
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" />
+            @break
+
+        @case('search')
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+            @break
+
+        @case('clock')
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+            @break
+
+        @case('whatsapp')
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z" />
+            <path d="M9.2 8.6c.4 2.6 2.6 4.8 5.2 5.2" />
+            @break
+
+        @case('instagram')
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            @break
+
+        @case('arrow-right')
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+            @break
+
+        @case('arrow-up-right')
+            <path d="M7 7h10v10" />
+            <path d="M7 17 17 7" />
+            @break
+
+        @case('chevron-left')
+            <path d="m15 18-6-6 6-6" />
+            @break
+
+        @case('x')
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+            @break
+    @endswitch
+</svg>
