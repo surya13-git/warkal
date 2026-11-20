@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\ImageUploadService;
 use Database\Factories\MenuFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -67,6 +68,21 @@ class Menu extends Model
                 ? Storage::disk('public')->url($this->image_path)
                 : null,
         );
+    }
+
+    protected function thumbUrl(): Attribute
+    {
+        return Attribute::get(function (): ?string {
+            if (blank($this->image_path)) {
+                return null;
+            }
+
+            $thumbnail = app(ImageUploadService::class)->thumbnailPathFor($this->image_path);
+
+            return $thumbnail !== null && Storage::disk('public')->exists($thumbnail)
+                ? Storage::disk('public')->url($thumbnail)
+                : $this->image_url;
+        });
     }
 
     /**

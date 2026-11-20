@@ -106,9 +106,9 @@
                     <div class="grid grid-cols-2 gap-3">
                         @foreach ($photos as $photo)
                             <figure class="overflow-hidden rounded-2xl bg-line/60">
-                                @if ($photo->image_url)
+                                @if ($photo->thumb_url)
                                     <img
-                                        src="{{ $photo->image_url }}"
+                                        src="{{ $photo->thumb_url }}"
                                         alt="{{ $photo->image_alt ?: $photo->title ?: 'Foto '.$profile->name }}"
                                         loading="lazy"
                                         decoding="async"

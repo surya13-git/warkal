@@ -8,6 +8,10 @@
     <link rel="canonical" href="{{ url()->current() }}">
     <meta name="theme-color" content="#F8F3E9">
 
+    @if ($profile->faviconUrl())
+        <link rel="icon" type="image/webp" href="{{ $profile->faviconUrl() }}">
+    @endif
+
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="{{ $profile->name }}">
     <meta property="og:title" content="{{ trim($__env->yieldContent('title', $profile->metaTitle)) }}">

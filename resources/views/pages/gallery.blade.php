@@ -29,7 +29,7 @@
         @else
             <div class="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
                 @foreach ($photos as $photo)
-                    @if ($photo->image_url)
+                    @if ($photo->thumb_url)
                         <button
                             type="button"
                             data-lightbox-trigger
@@ -39,7 +39,7 @@
                             class="group block overflow-hidden rounded-2xl bg-line/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-espresso"
                         >
                             <img
-                                src="{{ $photo->image_url }}"
+                                src="{{ $photo->thumb_url }}"
                                 alt="{{ $photo->image_alt ?: $photo->title ?: 'Foto '.$profile->name }}"
                                 loading="lazy"
                                 decoding="async"

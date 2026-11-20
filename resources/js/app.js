@@ -23,3 +23,50 @@ if (lightbox) {
         }
     });
 }
+
+document.querySelectorAll('[data-image-input]').forEach((input) => {
+    input.addEventListener('change', () => {
+        const field = input.closest('[data-image-field]');
+        const preview = field?.querySelector('[data-image-preview]');
+        const placeholder = field?.querySelector('[data-image-placeholder]');
+        const file = input.files?.[0];
+
+        if (!preview || !file) {
+            return;
+        }
+
+        preview.src = URL.createObjectURL(file);
+        preview.classList.remove('hidden');
+        preview.classList.add('block');
+        placeholder?.classList.add('hidden');
+        placeholder?.classList.remove('grid');
+    });
+});
+
+const slugify = (value) =>
+    value
+        .toLowerCase()
+        .normalize('NFKD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+
+document.querySelectorAll('[data-slug-source]').forEach((source) => {
+    const target = document.querySelector(source.dataset.slugSource);
+
+    if (!target || target.value !== '') {
+        return;
+    }
+
+    source.addEventListener('input', () => {
+        target.value = slugify(source.value);
+    });
+});
+
+document.querySelectorAll('[data-confirm]').forEach((element) => {
+    element.addEventListener('submit', (event) => {
+        if (!window.confirm(element.dataset.confirm)) {
+            event.preventDefault();
+        }
+    });
+});

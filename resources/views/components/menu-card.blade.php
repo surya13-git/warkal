@@ -10,9 +10,9 @@
         class="block rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-espresso"
     >
         <div class="relative aspect-square overflow-hidden rounded-2xl bg-line/60">
-            @if ($menu->image_url)
+            @if ($menu->thumb_url)
                 <img
-                    src="{{ $menu->image_url }}"
+                    src="{{ $menu->thumb_url }}"
                     alt="{{ $menu->image_alt ?: $menu->name }}"
                     loading="lazy"
                     decoding="async"

@@ -56,6 +56,18 @@
                         <x-icon name="arrow-up-right" class="size-3.5" />
                     </a>
                 @endif
+
+                @if ($profile->phoneUrl())
+                    <a href="{{ $profile->phoneUrl() }}" class="inline-flex items-center gap-1.5 text-cream underline decoration-cream/30 underline-offset-4 transition hover:decoration-cream">
+                        Telepon
+                    </a>
+                @endif
+
+                @if (filled($profile->email))
+                    <a href="mailto:{{ $profile->email }}" class="inline-flex items-center gap-1.5 text-cream underline decoration-cream/30 underline-offset-4 transition hover:decoration-cream">
+                        Email
+                    </a>
+                @endif
             </div>
         </div>
     </div>
@@ -63,7 +75,7 @@
     <div class="border-t border-cream/10">
         <div class="mx-auto flex max-w-[1180px] flex-col gap-1 px-5 py-5 text-xs text-cream/45 sm:flex-row sm:items-center sm:justify-between md:px-8">
             <p>&copy; {{ now()->year }} {{ $profile->name }} — Majenang, Cilacap.</p>
-            <p>Dibuat untuk dinikmati pelan-pelan.</p>
+            <p>{{ $profile->footerText }}</p>
         </div>
     </div>
 </footer>

@@ -18,6 +18,8 @@ class SiteSettingSeeder extends Seeder
             SiteSetting::ADDRESS => 'PQ24+V39, Cigobang, Jenang, Kec. Majenang, Kabupaten Cilacap, Jawa Tengah 53257',
             SiteSetting::PLUS_CODE => 'PQ24+V39',
             SiteSetting::WHATSAPP => null,
+            SiteSetting::PHONE => null,
+            SiteSetting::EMAIL => null,
             SiteSetting::INSTAGRAM => null,
             SiteSetting::MAPS_URL => 'https://www.google.com/maps/search/?api=1&query=PQ24%2BV39%2C+Cigobang%2C+Jenang%2C+Majenang%2C+Cilacap',
             SiteSetting::MAPS_EMBED_URL => 'https://www.google.com/maps?q=PQ24%2BV39%2C+Cigobang%2C+Jenang%2C+Majenang%2C+Cilacap&output=embed',
@@ -27,6 +29,8 @@ class SiteSettingSeeder extends Seeder
             SiteSetting::HERO_IMAGE_PATH => null,
             SiteSetting::HERO_IMAGE_ALT => 'Suasana bar KopiKali dengan lampu hangat dan mesin espresso',
             SiteSetting::LOGO_PATH => null,
+            SiteSetting::FAVICON_PATH => null,
+            SiteSetting::FOOTER_TEXT => 'Dibuat untuk dinikmati pelan-pelan.',
             SiteSetting::IS_TEMPORARILY_CLOSED => '0',
             SiteSetting::CLOSED_NOTE => null,
         ];

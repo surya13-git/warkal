@@ -14,6 +14,8 @@ final readonly class StoreProfile
         public string $address,
         public ?string $plusCode,
         public ?string $whatsapp,
+        public ?string $phone,
+        public ?string $email,
         public ?string $instagram,
         public ?string $mapsUrl,
         public ?string $mapsEmbedUrl,
@@ -23,6 +25,8 @@ final readonly class StoreProfile
         public ?string $heroImagePath,
         public ?string $heroImageAlt,
         public ?string $logoPath,
+        public ?string $faviconPath,
+        public string $footerText,
     ) {}
 
     public static function fromSettings(): self
@@ -35,6 +39,8 @@ final readonly class StoreProfile
             address: (string) ($settings[SiteSetting::ADDRESS] ?? ''),
             plusCode: $settings[SiteSetting::PLUS_CODE] ?? null,
             whatsapp: $settings[SiteSetting::WHATSAPP] ?? null,
+            phone: $settings[SiteSetting::PHONE] ?? null,
+            email: $settings[SiteSetting::EMAIL] ?? null,
             instagram: $settings[SiteSetting::INSTAGRAM] ?? null,
             mapsUrl: $settings[SiteSetting::MAPS_URL] ?? null,
             mapsEmbedUrl: $settings[SiteSetting::MAPS_EMBED_URL] ?? null,
@@ -44,6 +50,8 @@ final readonly class StoreProfile
             heroImagePath: $settings[SiteSetting::HERO_IMAGE_PATH] ?? null,
             heroImageAlt: $settings[SiteSetting::HERO_IMAGE_ALT] ?? null,
             logoPath: $settings[SiteSetting::LOGO_PATH] ?? null,
+            faviconPath: $settings[SiteSetting::FAVICON_PATH] ?? null,
+            footerText: (string) ($settings[SiteSetting::FOOTER_TEXT] ?? 'Dibuat untuk dinikmati pelan-pelan.'),
         );
     }
 
@@ -93,5 +101,23 @@ final readonly class StoreProfile
         return filled($this->logoPath)
             ? Storage::disk('public')->url($this->logoPath)
             : null;
+    }
+
+    public function faviconUrl(): ?string
+    {
+        return filled($this->faviconPath)
+            ? Storage::disk('public')->url($this->faviconPath)
+            : null;
+    }
+
+    public function phoneUrl(): ?string
+    {
+        if (blank($this->phone)) {
+            return null;
+        }
+
+        $digits = preg_replace('/\D+/', '', $this->phone) ?? '';
+
+        return $digits === '' ? null : 'tel:'.$digits;
     }
 }

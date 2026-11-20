@@ -18,6 +18,10 @@ class SiteSetting extends Model
 
     public const WHATSAPP = 'whatsapp';
 
+    public const PHONE = 'phone';
+
+    public const EMAIL = 'email';
+
     public const INSTAGRAM = 'instagram';
 
     public const MAPS_URL = 'maps_url';
@@ -35,6 +39,10 @@ class SiteSetting extends Model
     public const HERO_IMAGE_ALT = 'hero_image_alt';
 
     public const LOGO_PATH = 'logo_path';
+
+    public const FAVICON_PATH = 'favicon_path';
+
+    public const FOOTER_TEXT = 'footer_text';
 
     public const IS_TEMPORARILY_CLOSED = 'is_temporarily_closed';
 

@@ -23,10 +23,9 @@ class DashboardController extends Controller
                 'menus' => Menu::query()->count(),
                 'categories' => Category::query()->count(),
                 'galleries' => Gallery::query()->count(),
-                'admins' => User::query()
-                    ->where('role', User::ROLE_ADMIN)
-                    ->where('is_active', true)
-                    ->count(),
+                'soldOut' => Menu::query()->where('is_available', false)->count(),
+                'featured' => Menu::query()->where('is_featured', true)->count(),
+                'admins' => User::query()->activeAdmins()->count(),
             ],
             'recentMenus' => Menu::query()
                 ->with('category')

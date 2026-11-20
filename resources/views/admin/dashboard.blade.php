@@ -10,6 +10,8 @@
             $cards = [
                 ['label' => 'Menu', 'value' => $stats['menus'], 'icon' => 'coffee'],
                 ['label' => 'Kategori', 'value' => $stats['categories'], 'icon' => 'tag'],
+                ['label' => 'Menu habis', 'value' => $stats['soldOut'], 'icon' => 'clock'],
+                ['label' => 'Unggulan', 'value' => $stats['featured'], 'icon' => 'image'],
                 ['label' => 'Foto galeri', 'value' => $stats['galleries'], 'icon' => 'image'],
                 ['label' => 'Admin aktif', 'value' => $stats['admins'].'/5', 'icon' => 'users'],
             ];
