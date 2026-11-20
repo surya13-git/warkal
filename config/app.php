@@ -56,6 +56,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Trusted Hosts
+    |--------------------------------------------------------------------------
+    |
+    | TRUSTED_HOSTS is a comma separated list of hostnames the application
+    | accepts. When empty, the host from APP_URL is used. Trusted hosts are
+    | enforced outside local development and the test suite.
+    |
+    */
+
+    'trusted_hosts' => array_values(array_filter(array_map(
+        'trim',
+        explode(',', (string) env('TRUSTED_HOSTS', (string) parse_url((string) env('APP_URL', ''), PHP_URL_HOST))),
+    ))),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Timezone
     |--------------------------------------------------------------------------
     |
