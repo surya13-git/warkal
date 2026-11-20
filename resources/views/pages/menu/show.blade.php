@@ -40,6 +40,8 @@
                             src="{{ $image }}"
                             srcset="{{ app(\App\Services\ImageUploadService::class)->srcsetFor($menu->image_path) }}"
                             sizes="(min-width: 1180px) 688px, (min-width: 768px) 58vw, 100vw"
+                            width="640"
+                            height="640"
                             alt="{{ $menu->image_alt ?: $menu->name }}"
                             class="h-full w-full object-cover"
                             fetchpriority="high"

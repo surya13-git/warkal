@@ -52,6 +52,8 @@
                                 src="{{ $photo->thumb_url }}"
                                 srcset="{{ app(\App\Services\ImageUploadService::class)->srcsetFor($photo->image_path) }}"
                                 sizes="(min-width: 768px) 33vw, 50vw"
+                                width="640"
+                                height="800"
                                 alt="{{ $photo->image_alt ?: $photo->title ?: 'Foto '.$profile->name }}"
                                 loading="lazy"
                                 decoding="async"
@@ -72,7 +74,7 @@
         data-lightbox
         aria-label="Penampil foto galeri"
         aria-describedby="lightbox-caption"
-        class="m-auto w-[calc(100%-2rem)] max-w-4xl bg-transparent p-0 backdrop:bg-espresso/85"
+        class="m-auto w-[calc(100%-2rem)] max-w-4xl overscroll-contain bg-transparent p-0 backdrop:bg-espresso/85"
     >
         <div class="relative">
             <button

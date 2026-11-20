@@ -25,6 +25,8 @@
                 data-image-preview
                 src="{{ $currentUrl ?: '' }}"
                 alt=""
+                width="160"
+                height="160"
                 class="{{ $currentUrl ? 'block' : 'hidden' }} h-full w-full object-cover"
             >
             <div data-image-placeholder class="{{ $currentUrl ? 'hidden' : 'grid' }} h-full w-full place-items-center text-muted/70">

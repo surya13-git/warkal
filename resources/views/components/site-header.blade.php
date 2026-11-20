@@ -19,7 +19,7 @@
             aria-label="{{ $profile->name }} — beranda"
         >
             @if ($profile->logoUrl())
-                <img src="{{ $profile->logoUrl() }}" alt="" class="h-8 w-auto">
+                <img src="{{ $profile->logoUrl() }}" alt="" class="h-8 w-auto" width="32" height="32">
             @endif
             <span class="font-display text-xl leading-none tracking-[-0.01em] text-espresso md:text-2xl">
                 {{ $profile->name }}

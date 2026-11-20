@@ -25,6 +25,8 @@
                     src="{{ $heroImage ?: $heroMobileImage }}"
                     srcset="{{ app(\App\Services\ImageUploadService::class)->srcsetFor($profile->heroImagePath ?: $profile->heroImageMobilePath) }}"
                     sizes="100vw"
+                    width="1600"
+                    height="900"
                     alt="{{ $profile->heroImageAlt ?: 'Suasana '.$profile->name }}"
                     class="absolute inset-0 -z-20 h-full w-full object-cover"
                     fetchpriority="high"
@@ -38,10 +40,6 @@
         @endif
 
         <div class="mx-auto w-full max-w-[1180px] px-5 pb-10 pt-24 md:px-8 md:pb-16">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-cream/65">
-                {{ \Illuminate\Support\Str::upper($profile->name) }}
-            </p>
-
             <x-store-status :status="$storeStatus" on-dark class="mt-3" />
 
             <h1 class="mt-4 max-w-[12ch] font-display text-[clamp(2.75rem,10vw,4.75rem)] leading-[0.95] tracking-[-0.02em]">
@@ -124,6 +122,8 @@
                                         src="{{ $photo->thumb_url }}"
                                         srcset="{{ app(\App\Services\ImageUploadService::class)->srcsetFor($photo->image_path) }}"
                                         sizes="50vw"
+                                        width="640"
+                                        height="800"
                                         alt="{{ $photo->image_alt ?: $photo->title ?: 'Foto '.$profile->name }}"
                                         loading="lazy"
                                         decoding="async"
