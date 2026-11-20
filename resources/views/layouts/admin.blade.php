@@ -72,6 +72,16 @@
                 </div>
             </header>
 
+            <details class="group border-b border-line bg-paper lg:hidden">
+                <summary class="flex min-h-12 cursor-pointer list-none items-center gap-3 px-5 text-sm font-semibold text-espresso">
+                    <x-icon name="menu" class="size-5" />
+                    <span>Menu</span>
+                </summary>
+                <nav class="px-3 pb-4" aria-label="Navigasi admin mobile">
+                    @include('admin.partials.nav')
+                </nav>
+            </details>
+
             <main id="admin-main" class="flex-1 px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
                 <div class="mx-auto w-full max-w-5xl">
                     <div class="mb-6 hidden items-end justify-between gap-4 lg:flex">
