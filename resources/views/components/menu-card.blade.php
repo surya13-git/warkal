@@ -13,6 +13,8 @@
             @if ($menu->thumb_url)
                 <img
                     src="{{ $menu->thumb_url }}"
+                    srcset="{{ app(\App\Services\ImageUploadService::class)->srcsetFor($menu->image_path) }}"
+                    sizes="(min-width: 768px) 25vw, 50vw"
                     alt="{{ $menu->image_alt ?: $menu->name }}"
                     loading="lazy"
                     decoding="async"

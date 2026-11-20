@@ -50,6 +50,8 @@
                         >
                             <img
                                 src="{{ $photo->thumb_url }}"
+                                srcset="{{ app(\App\Services\ImageUploadService::class)->srcsetFor($photo->image_path) }}"
+                                sizes="(min-width: 768px) 33vw, 50vw"
                                 alt="{{ $photo->image_alt ?: $photo->title ?: 'Foto '.$profile->name }}"
                                 loading="lazy"
                                 decoding="async"

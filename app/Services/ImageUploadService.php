@@ -17,6 +17,13 @@ final class ImageUploadService
 
     public const THUMBNAIL_DIMENSION = 640;
 
+    /**
+     * Widths generated for responsive srcset attributes.
+     *
+     * @var list<int>
+     */
+    public const RESPONSIVE_WIDTHS = [640, 1024, 1600];
+
     public const DEFAULT_QUALITY = 85;
 
     public const SHARP_QUALITY = 90;
@@ -37,11 +44,26 @@ final class ImageUploadService
         $source = $this->readSource($file);
         $source = $this->applyExifOrientation($source, $file);
 
+        $directory = trim($directory, '/');
+        $filename = Str::uuid()->toString();
+
+        $longest = max(imagesx($source), imagesy($source));
+        $effectiveMax = min($maxDimension, $longest);
+
         $resized = $this->resize($source, $maxDimension);
         $thumbnail = $withThumbnail ? $this->resize($source, self::THUMBNAIL_DIMENSION) : null;
 
-        $directory = trim($directory, '/');
-        $filename = Str::uuid()->toString();
+        $responsiveCanvases = [];
+        $responsivePaths = [];
+
+        foreach (self::RESPONSIVE_WIDTHS as $responsiveWidth) {
+            if ($responsiveWidth >= $effectiveMax) {
+                continue;
+            }
+
+            $responsiveCanvases[] = $this->resize($source, $responsiveWidth);
+            $responsivePaths[] = "{$directory}/{$filename}-{$responsiveWidth}w.webp";
+        }
 
         $path = "{$directory}/{$filename}.webp";
         $thumbnailPath = $withThumbnail ? "{$directory}/{$filename}-thumb.webp" : null;
@@ -54,6 +76,10 @@ final class ImageUploadService
             $this->writeWebp($thumbnail, Storage::disk(self::DISK)->path($thumbnailPath), $quality);
         }
 
+        foreach ($responsiveCanvases as $index => $canvas) {
+            $this->writeWebp($canvas, Storage::disk(self::DISK)->path($responsivePaths[$index]), $quality);
+        }
+
         $image = new StoredImage(
             path: $path,
             thumbnailPath: $thumbnailPath,
@@ -61,7 +87,7 @@ final class ImageUploadService
             height: imagesy($resized),
         );
 
-        $this->destroy($source, $resized, $thumbnail);
+        $this->destroy($source, $resized, $thumbnail, ...$responsiveCanvases);
 
         return $image;
     }
@@ -77,9 +103,48 @@ final class ImageUploadService
 
         $files = [$path, $thumbnailPath ?? $this->thumbnailPathFor($path)];
 
+        foreach (self::RESPONSIVE_WIDTHS as $width) {
+            $files[] = Str::replaceLast('.webp', "-{$width}w.webp", $path);
+        }
+
         foreach (array_unique(array_filter($files)) as $file) {
             Storage::disk(self::DISK)->delete($file);
         }
+    }
+
+    /**
+     * Build a responsive srcset string for a stored WebP image.
+     */
+    public function srcsetFor(?string $path): ?string
+    {
+        if (blank($path)) {
+            return null;
+        }
+
+        $disk = Storage::disk(self::DISK);
+
+        if (! $disk->exists($path)) {
+            return null;
+        }
+
+        $info = @getimagesize($disk->path($path));
+        $mainWidth = is_array($info) ? (int) $info[0] : 0;
+
+        $entries = [];
+
+        foreach (self::RESPONSIVE_WIDTHS as $width) {
+            $variant = Str::replaceLast('.webp', "-{$width}w.webp", $path);
+
+            if ($disk->exists($variant)) {
+                $entries[] = $disk->url($variant).' '.$width.'w';
+            }
+        }
+
+        if ($mainWidth > 0) {
+            $entries[] = $disk->url($path).' '.$mainWidth.'w';
+        }
+
+        return $entries === [] ? null : implode(', ', $entries);
     }
 
     /**

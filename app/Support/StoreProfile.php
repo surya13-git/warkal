@@ -23,6 +23,7 @@ final readonly class StoreProfile
         public string $metaDescription,
         public ?string $aboutText,
         public ?string $heroImagePath,
+        public ?string $heroImageMobilePath,
         public ?string $heroImageAlt,
         public ?string $logoPath,
         public ?string $faviconPath,
@@ -48,6 +49,7 @@ final readonly class StoreProfile
             metaDescription: (string) ($settings[SiteSetting::META_DESCRIPTION] ?? ''),
             aboutText: $settings[SiteSetting::ABOUT_TEXT] ?? null,
             heroImagePath: $settings[SiteSetting::HERO_IMAGE_PATH] ?? null,
+            heroImageMobilePath: $settings[SiteSetting::HERO_IMAGE_MOBILE_PATH] ?? null,
             heroImageAlt: $settings[SiteSetting::HERO_IMAGE_ALT] ?? null,
             logoPath: $settings[SiteSetting::LOGO_PATH] ?? null,
             faviconPath: $settings[SiteSetting::FAVICON_PATH] ?? null,
@@ -91,8 +93,19 @@ final readonly class StoreProfile
 
     public function heroImageUrl(): ?string
     {
-        return filled($this->heroImagePath)
-            ? Storage::disk('public')->url($this->heroImagePath)
+        if (filled($this->heroImagePath)) {
+            return Storage::disk('public')->url($this->heroImagePath);
+        }
+
+        return filled($this->heroImageMobilePath)
+            ? Storage::disk('public')->url($this->heroImageMobilePath)
+            : null;
+    }
+
+    public function heroImageMobileUrl(): ?string
+    {
+        return filled($this->heroImageMobilePath)
+            ? Storage::disk('public')->url($this->heroImageMobilePath)
             : null;
     }
 

@@ -6,20 +6,33 @@
 @section('content')
     @php
         $heroImage = $profile->heroImageUrl();
+        $heroMobileImage = $profile->heroImageMobileUrl();
         $whatsappUrl = $profile->whatsappUrl();
         $today = now()->dayOfWeek;
     @endphp
 
     <section class="relative isolate flex min-h-[78svh] flex-col justify-end overflow-hidden bg-espresso text-cream md:min-h-[72vh]">
-        @if ($heroImage)
-            <img
-                src="{{ $heroImage }}"
-                alt="{{ $profile->heroImageAlt ?: 'Suasana '.$profile->name }}"
-                class="absolute inset-0 -z-20 h-full w-full object-cover"
-                fetchpriority="high"
-            >
+        @if ($heroImage || $heroMobileImage)
+            <picture>
+                @if ($heroMobileImage)
+                    <source
+                        media="(max-width: 767px)"
+                        srcset="{{ app(\App\Services\ImageUploadService::class)->srcsetFor($profile->heroImageMobilePath) }}"
+                        sizes="100vw"
+                    >
+                @endif
+                <img
+                    src="{{ $heroImage ?: $heroMobileImage }}"
+                    srcset="{{ app(\App\Services\ImageUploadService::class)->srcsetFor($profile->heroImagePath ?: $profile->heroImageMobilePath) }}"
+                    sizes="100vw"
+                    alt="{{ $profile->heroImageAlt ?: 'Suasana '.$profile->name }}"
+                    class="absolute inset-0 -z-20 h-full w-full object-cover"
+                    fetchpriority="high"
+                >
+            </picture>
             <div class="absolute inset-0 -z-10 bg-gradient-to-t from-espresso via-espresso/55 to-espresso/15"></div>
         @else
+
             <div class="absolute inset-0 -z-20 bg-[radial-gradient(120%_100%_at_15%_0%,#4a382e_0%,#2b1d16_55%,#20140f_100%)]"></div>
             <div class="absolute inset-0 -z-10 opacity-40 [background-image:repeating-linear-gradient(115deg,transparent_0,transparent_38px,rgba(248,243,233,0.05)_38px,rgba(248,243,233,0.05)_39px)]"></div>
         @endif
@@ -109,6 +122,8 @@
                                 @if ($photo->thumb_url)
                                     <img
                                         src="{{ $photo->thumb_url }}"
+                                        srcset="{{ app(\App\Services\ImageUploadService::class)->srcsetFor($photo->image_path) }}"
+                                        sizes="50vw"
                                         alt="{{ $photo->image_alt ?: $photo->title ?: 'Foto '.$profile->name }}"
                                         loading="lazy"
                                         decoding="async"

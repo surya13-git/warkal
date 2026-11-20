@@ -10,6 +10,7 @@
     @php
         $value = fn (string $key, ?string $default = null) => old($key, $settings[$key] ?? $default);
         $heroPath = $settings[SiteSetting::HERO_IMAGE_PATH] ?? null;
+        $heroMobilePath = $settings[SiteSetting::HERO_IMAGE_MOBILE_PATH] ?? null;
         $logoPath = $settings[SiteSetting::LOGO_PATH] ?? null;
         $faviconPath = $settings[SiteSetting::FAVICON_PATH] ?? null;
         $imageUrl = fn (?string $path): ?string => filled($path) ? Storage::disk('public')->url($path) : null;
@@ -79,14 +80,24 @@
 
             <x-admin.image-field
                 name="hero_image"
-                label="Foto hero beranda"
+                label="Foto hero beranda (desktop)"
                 :current-url="$imageUrl($heroPath)"
                 alt-name="hero_image_alt"
                 :alt-value="$value(SiteSetting::HERO_IMAGE_ALT)"
-                :alt-required="filled($heroPath)"
+                :alt-required="filled($heroPath) || filled($heroMobilePath)"
                 remove-name="remove_hero_image"
                 aspect="aspect-video"
                 hint="Disarankan lanskap 16:9. Maksimal 5 MB."
+            />
+
+            <x-admin.image-field
+                name="hero_image_mobile"
+                label="Foto hero beranda (mobile)"
+                :current-url="$imageUrl($heroMobilePath)"
+                :alt-name="null"
+                remove-name="remove_hero_image_mobile"
+                aspect="aspect-[9/16]"
+                hint="Disarankan portrait 9:16. Jika kosong, hero mobile memakai foto desktop. Maksimal 5 MB."
             />
 
             <div class="grid gap-6 sm:grid-cols-2">

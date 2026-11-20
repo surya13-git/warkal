@@ -36,6 +36,8 @@ class SiteSetting extends Model
 
     public const HERO_IMAGE_PATH = 'hero_image_path';
 
+    public const HERO_IMAGE_MOBILE_PATH = 'hero_image_mobile_path';
+
     public const HERO_IMAGE_ALT = 'hero_image_alt';
 
     public const LOGO_PATH = 'logo_path';

@@ -55,6 +55,16 @@ class SiteSettingController extends Controller
 
         $this->syncImage(
             request: $request,
+            fileKey: 'hero_image_mobile',
+            removeKey: 'remove_hero_image_mobile',
+            settingKey: SiteSetting::HERO_IMAGE_MOBILE_PATH,
+            directory: 'site',
+            maxDimension: ImageUploadService::DEFAULT_DIMENSION,
+            quality: ImageUploadService::DEFAULT_QUALITY,
+        );
+
+        $this->syncImage(
+            request: $request,
             fileKey: 'logo',
             removeKey: 'remove_logo',
             settingKey: SiteSetting::LOGO_PATH,

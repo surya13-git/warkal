@@ -19,8 +19,11 @@ class SiteSettingRequest extends FormRequest
      */
     public function rules(): array
     {
-        $hasHero = $this->hasFile('hero_image')
+        $hasDesktopHero = $this->hasFile('hero_image')
             || (filled(SiteSetting::get(SiteSetting::HERO_IMAGE_PATH)) && ! $this->boolean('remove_hero_image'));
+        $hasMobileHero = $this->hasFile('hero_image_mobile')
+            || (filled(SiteSetting::get(SiteSetting::HERO_IMAGE_MOBILE_PATH)) && ! $this->boolean('remove_hero_image_mobile'));
+        $hasHero = $hasDesktopHero || $hasMobileHero;
 
         return [
             'store_name' => ['required', 'string', 'max:80'],
@@ -44,6 +47,7 @@ class SiteSettingRequest extends FormRequest
             'footer_text' => ['nullable', 'string', 'max:160'],
 
             'hero_image' => ['nullable', 'file', 'max:5120', new SupportedImage],
+            'hero_image_mobile' => ['nullable', 'file', 'max:5120', new SupportedImage],
             'hero_image_alt' => ['nullable', 'string', 'max:160', Rule::requiredIf($hasHero)],
             'logo' => ['nullable', 'file', 'max:5120', new SupportedImage],
             'favicon' => ['nullable', 'file', 'max:5120', new SupportedImage],
@@ -80,6 +84,7 @@ class SiteSettingRequest extends FormRequest
         $this->merge([
             'is_temporarily_closed' => $this->boolean('is_temporarily_closed'),
             'remove_hero_image' => $this->boolean('remove_hero_image'),
+            'remove_hero_image_mobile' => $this->boolean('remove_hero_image_mobile'),
             'remove_logo' => $this->boolean('remove_logo'),
             'remove_favicon' => $this->boolean('remove_favicon'),
         ]);
