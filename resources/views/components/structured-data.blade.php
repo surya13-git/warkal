@@ -30,6 +30,7 @@
         '@type' => 'CafeOrCoffeeShop',
         '@id' => url('/').'#cafe',
         'name' => $profile->name,
+        'identifier' => $profile->plusCode,
         'description' => $profile->metaDescription ?: $profile->tagline,
         'url' => url('/'),
         'hasMenu' => route('menu.index'),

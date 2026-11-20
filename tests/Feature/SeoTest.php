@@ -65,7 +65,8 @@ class SeoTest extends TestCase
             ->assertSee('<meta property="og:locale" content="id_ID">', false)
             ->assertSee('<meta name="twitter:card"', false)
             ->assertSee('<script type="application/ld+json">', false)
-            ->assertSee('CafeOrCoffeeShop', false);
+            ->assertSee('CafeOrCoffeeShop', false)
+            ->assertSee('PQ24+V39', false);
     }
 
     public function test_menu_detail_uses_article_open_graph_type(): void
