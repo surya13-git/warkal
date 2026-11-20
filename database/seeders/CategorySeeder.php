@@ -31,6 +31,18 @@ class CategorySeeder extends Seeder
                 'description' => 'Pendamping ngopi yang gurih dan hangat.',
                 'sort_order' => 3,
             ],
+            [
+                'name' => 'Makanan',
+                'slug' => 'makanan',
+                'description' => 'Hidangan utama untuk makan santai di kedai.',
+                'sort_order' => 4,
+            ],
+            [
+                'name' => 'Dessert',
+                'slug' => 'dessert',
+                'description' => 'Manisan dan hidangan penutup untuk melengkapi ngopi.',
+                'sort_order' => 5,
+            ],
         ];
 
         foreach ($categories as $category) {
