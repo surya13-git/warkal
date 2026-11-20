@@ -4,6 +4,36 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    --color-cream: #f8f3e9;
+    --color-paper: #fffdf8;
+    --color-espresso: #2b1d16;
+    --color-espresso-soft: #4a382e;
+    --color-terracotta: #b24e31;
+    --color-terracotta-ink: #9c3f26;
+    --color-terracotta-soft: #d98a6e;
+    --color-leaf: #2e6b4f;
+    --color-amber: #a86a1c;
+    --color-muted: #7c6a5d;
+    --color-line: #e7dccb;
+
+    --radius-card: 1rem;
+    --radius-input: 0.75rem;
+    --radius-badge: 0.5rem;
+}
+
+@layer base {
+    body {
+        @apply bg-cream font-sans text-espresso antialiased;
+    }
+
+    ::selection {
+        @apply bg-terracotta-soft/40 text-espresso;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-espresso;
+    }
 }
