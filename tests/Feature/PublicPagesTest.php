@@ -68,6 +68,20 @@ class PublicPagesTest extends TestCase
             ->assertDontSeeText('Americano');
     }
 
+    public function test_menu_page_uses_custom_pagination(): void
+    {
+        $category = Category::query()->firstOrFail();
+
+        Menu::factory()->count(15)->create(['category_id' => $category->id]);
+
+        $this->get(route('menu.index', ['page' => 2]))
+            ->assertOk()
+            ->assertSeeText('Menampilkan')
+            ->assertSee('aria-label="Navigasi halaman"', false)
+            ->assertSeeText('Sebelumnya')
+            ->assertSeeText('Berikutnya');
+    }
+
     public function test_menu_search_shows_an_empty_state(): void
     {
         $this->get(route('menu.index', ['q' => 'tidak-ada-menu-ini']))

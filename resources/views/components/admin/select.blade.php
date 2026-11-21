@@ -29,7 +29,7 @@
         name="{{ $name }}"
         @required($required)
         @class([
-            'mt-1.5 h-12 w-full rounded-input border bg-paper px-3 text-sm text-espresso focus:outline-none focus:ring-2',
+            'mt-1.5 h-12 w-full rounded-input border bg-paper px-3 text-sm text-espresso focus:ring-2',
             'border-line focus:border-espresso/40 focus:ring-espresso/15' => ! $hasError,
             'border-terracotta/60 focus:border-terracotta focus:ring-terracotta/20' => $hasError,
         ])

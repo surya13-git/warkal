@@ -27,7 +27,7 @@
                     value="{{ $search }}"
                     placeholder="Cari kopi, camilan..."
                     autocomplete="off"
-                    class="h-12 w-full rounded-input border border-line bg-paper pl-11 pr-4 text-sm text-espresso placeholder:text-muted/80 focus:border-espresso/40 focus:outline-none focus:ring-2 focus:ring-espresso/15"
+                    class="h-12 w-full rounded-input border border-line bg-paper pl-11 pr-4 text-sm text-espresso placeholder:text-muted/80 focus:border-espresso/40 focus:ring-2 focus:ring-espresso/15"
                 >
             </form>
 

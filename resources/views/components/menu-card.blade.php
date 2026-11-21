@@ -4,10 +4,10 @@
     $badge = $menu->is_featured ? 'Best Seller' : $menu->label;
 @endphp
 
-<article class="group">
+<article class="group h-full">
     <a
         href="{{ route('menu.show', $menu) }}"
-        class="block rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-espresso"
+        class="flex h-full flex-col rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-espresso"
     >
         <div class="relative aspect-square overflow-hidden rounded-2xl bg-line/60">
             @if ($menu->thumb_url)
@@ -41,11 +41,11 @@
             @endunless
         </div>
 
-        <h3 class="mt-3 font-display text-lg leading-tight text-espresso">
+        <h3 class="mt-3 line-clamp-2 min-h-[2.5em] break-words font-display text-lg leading-tight text-espresso">
             {{ $menu->name }}
         </h3>
 
-        <p class="mt-1 text-sm font-semibold tabular-nums text-terracotta-ink">
+        <p class="mt-auto pt-1 text-sm font-semibold tabular-nums text-terracotta-ink">
             {{ $menu->formatted_price }}
         </p>
     </a>

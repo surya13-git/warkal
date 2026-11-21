@@ -34,7 +34,7 @@
                 name="q"
                 value="{{ $search }}"
                 placeholder="Nama atau deskripsi"
-                class="mt-1.5 h-11 w-full rounded-input border border-line bg-cream/60 px-3 text-sm focus:border-espresso/40 focus:outline-none focus:ring-2 focus:ring-espresso/15"
+                class="mt-1.5 h-11 w-full rounded-input border border-line bg-cream/60 px-3 text-sm focus:border-espresso/40 focus:ring-2 focus:ring-espresso/15"
             >
         </div>
 
@@ -43,7 +43,7 @@
             <select
                 id="admin-menu-category"
                 name="kategori"
-                class="mt-1.5 h-11 w-full rounded-input border border-line bg-cream/60 px-3 text-sm focus:border-espresso/40 focus:outline-none focus:ring-2 focus:ring-espresso/15"
+                class="mt-1.5 h-11 w-full rounded-input border border-line bg-cream/60 px-3 text-sm focus:border-espresso/40 focus:ring-2 focus:ring-espresso/15"
             >
                 <option value="">Semua kategori</option>
                 @foreach ($categories as $category)

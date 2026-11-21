@@ -43,7 +43,7 @@
                 accept="image/jpeg,image/png,image/gif,image/bmp,image/webp,image/avif"
                 data-image-input
                 @class([
-                    'block w-full cursor-pointer rounded-input border bg-paper text-sm text-espresso-soft file:mr-3 file:border-0 file:bg-espresso file:px-4 file:py-3 file:text-sm file:font-semibold file:text-cream hover:file:bg-espresso-soft focus:outline-none focus:ring-2',
+                    'block w-full cursor-pointer rounded-input border bg-paper text-sm text-espresso-soft file:mr-3 file:border-0 file:bg-espresso file:px-4 file:py-3 file:text-sm file:font-semibold file:text-cream hover:file:bg-espresso-soft focus:ring-2',
                     'border-line focus:ring-espresso/15' => ! $hasError,
                     'border-terracotta/60 focus:ring-terracotta/20' => $hasError,
                 ])
@@ -80,7 +80,7 @@
                 maxlength="160"
                 placeholder="Contoh: Segelas kopi susu di meja kayu"
                 @class([
-                    'mt-1.5 h-12 w-full rounded-input border bg-paper px-4 text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2',
+                    'mt-1.5 h-12 w-full rounded-input border bg-paper px-4 text-sm text-espresso placeholder:text-muted/60 focus:ring-2',
                     'border-line focus:border-espresso/40 focus:ring-espresso/15' => ! $errors->has($altName),
                     'border-terracotta/60 focus:border-terracotta focus:ring-terracotta/20' => $errors->has($altName),
                 ])

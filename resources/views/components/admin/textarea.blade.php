@@ -30,7 +30,7 @@
         @if ($placeholder) placeholder="{{ $placeholder }}" @endif
         @required($required)
         @class([
-            'mt-1.5 w-full rounded-input border bg-paper px-4 py-3 text-sm leading-relaxed text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2',
+            'mt-1.5 w-full rounded-input border bg-paper px-4 py-3 text-sm leading-relaxed text-espresso placeholder:text-muted/60 focus:ring-2',
             'border-line focus:border-espresso/40 focus:ring-espresso/15' => ! $hasError,
             'border-terracotta/60 focus:border-terracotta focus:ring-terracotta/20' => $hasError,
         ])

@@ -53,10 +53,6 @@
         @apply bg-terracotta-soft/40 text-espresso;
     }
 
-    :focus-visible {
-        @apply outline-2 outline-offset-2 outline-espresso;
-    }
-
     /* Micro-interactions: press feedback for buttons/CTAs and bottom nav. */
     a.inline-flex,
     button {
@@ -90,4 +86,13 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+/*
+ * Focus uses the element's text color so it stays visible on both cream and
+ * espresso surfaces. Kept unlayered so it wins over `focus:outline-none`.
+ */
+:where(a, button, input, select, textarea, summary, iframe, [tabindex]):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
 }

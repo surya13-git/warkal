@@ -35,7 +35,7 @@
                 required
                 autocomplete="username"
                 inputmode="email"
-                class="mt-1.5 h-12 w-full rounded-input border border-line bg-paper px-4 text-sm text-espresso placeholder:text-muted/70 focus:border-espresso/40 focus:outline-none focus:ring-2 focus:ring-espresso/15"
+                class="mt-1.5 h-12 w-full rounded-input border border-line bg-paper px-4 text-sm text-espresso placeholder:text-muted/70 focus:border-espresso/40 focus:ring-2 focus:ring-espresso/15"
                 placeholder="nama@email.com"
             >
         </div>
@@ -50,7 +50,7 @@
                 autofocus
                 autocomplete="new-password"
                 minlength="8"
-                class="mt-1.5 h-12 w-full rounded-input border border-line bg-paper px-4 text-sm text-espresso placeholder:text-muted/70 focus:border-espresso/40 focus:outline-none focus:ring-2 focus:ring-espresso/15"
+                class="mt-1.5 h-12 w-full rounded-input border border-line bg-paper px-4 text-sm text-espresso placeholder:text-muted/70 focus:border-espresso/40 focus:ring-2 focus:ring-espresso/15"
                 placeholder="Minimal 8 karakter"
             >
         </div>
@@ -64,7 +64,7 @@
                 required
                 autocomplete="new-password"
                 minlength="8"
-                class="mt-1.5 h-12 w-full rounded-input border border-line bg-paper px-4 text-sm text-espresso placeholder:text-muted/70 focus:border-espresso/40 focus:outline-none focus:ring-2 focus:ring-espresso/15"
+                class="mt-1.5 h-12 w-full rounded-input border border-line bg-paper px-4 text-sm text-espresso placeholder:text-muted/70 focus:border-espresso/40 focus:ring-2 focus:ring-espresso/15"
                 placeholder="Ketik ulang password"
             >
         </div>

@@ -46,7 +46,7 @@
                                         type="time"
                                         name="days[{{ $day }}][open_time]"
                                         value="{{ $openTime }}"
-                                        class="h-11 w-32 rounded-input border border-line bg-cream/60 px-3 text-sm tabular-nums focus:border-espresso/40 focus:outline-none focus:ring-2 focus:ring-espresso/15"
+                                        class="h-11 w-32 rounded-input border border-line bg-cream/60 px-3 text-sm tabular-nums focus:border-espresso/40 focus:ring-2 focus:ring-espresso/15"
                                     >
                                 </div>
 
@@ -59,7 +59,7 @@
                                         type="time"
                                         name="days[{{ $day }}][close_time]"
                                         value="{{ $closeTime }}"
-                                        class="h-11 w-32 rounded-input border border-line bg-cream/60 px-3 text-sm tabular-nums focus:border-espresso/40 focus:outline-none focus:ring-2 focus:ring-espresso/15"
+                                        class="h-11 w-32 rounded-input border border-line bg-cream/60 px-3 text-sm tabular-nums focus:border-espresso/40 focus:ring-2 focus:ring-espresso/15"
                                     >
                                 </div>
                             </div>
