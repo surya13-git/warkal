@@ -56,6 +56,26 @@
     :focus-visible {
         @apply outline-2 outline-offset-2 outline-espresso;
     }
+
+    /* Micro-interactions: press feedback for buttons/CTAs and bottom nav. */
+    a.inline-flex,
+    button {
+        transition: transform 150ms ease-out;
+    }
+
+    a.inline-flex:active,
+    button:active {
+        transform: scale(0.98);
+    }
+
+    [data-bottom-nav] a {
+        transition: transform 150ms ease-out, color 150ms ease-out;
+    }
+
+    [data-bottom-nav] a:active {
+        transform: scale(0.95);
+    }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
