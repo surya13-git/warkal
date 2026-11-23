@@ -157,6 +157,15 @@ class PublicPagesTest extends TestCase
             ->assertSeeText('Minggu');
     }
 
+    public function test_footer_shows_todays_hours_and_links_to_the_full_schedule(): void
+    {
+        $this->get(route('menu.index'))
+            ->assertOk()
+            ->assertSeeText('Hari ini 08.00–00.00')
+            ->assertSeeText('Lihat jam buka lengkap')
+            ->assertSee(route('info').'#jam-buka', false);
+    }
+
     public function test_whatsapp_button_is_hidden_when_no_number_is_configured(): void
     {
         $this->get('/')

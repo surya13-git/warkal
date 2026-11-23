@@ -19,7 +19,7 @@
 
         <div class="mt-8 grid gap-10 md:grid-cols-12 md:gap-12">
             <div class="md:col-span-5">
-                <div class="rounded-card border border-line bg-paper p-6">
+                <div id="jam-buka" class="scroll-mt-24 rounded-card border border-line bg-paper p-6">
                     <div class="flex items-center justify-between gap-4">
                         <h2 class="font-display text-2xl leading-tight text-espresso">Jam buka</h2>
                         <x-store-status :status="$storeStatus" />

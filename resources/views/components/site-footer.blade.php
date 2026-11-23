@@ -1,5 +1,9 @@
 @props(['profile', 'hours' => collect(), 'status' => null])
 
+@php
+    $todayHours = collect($hours)->firstWhere('day_of_week', now()->dayOfWeek);
+@endphp
+
 <footer class="mt-16 bg-espresso text-cream">
     <x-kali-line class="text-terracotta-soft/60" />
 
@@ -17,22 +21,27 @@
 
         <div class="md:col-span-3">
             <h2 class="text-sm font-semibold text-cream/80">Jam buka</h2>
-            <dl class="mt-4 space-y-1.5 text-sm text-cream/75">
-                @foreach ($hours as $hour)
-                    <div class="flex justify-between gap-4">
-                        <dt>{{ $hour->dayName() }}</dt>
-                        <dd class="tabular-nums">
-                            {{ $hour->is_closed ? 'Tutup' : $hour->openLabel().'–'.$hour->closeLabel() }}
-                        </dd>
-                    </div>
-                @endforeach
-            </dl>
+
+            @if ($todayHours)
+                <p class="mt-4 text-sm text-cream/75">
+                    @if ($todayHours->is_closed)
+                        Tutup hari ini
+                    @else
+                        Hari ini {{ $todayHours->openLabel() }}–{{ $todayHours->closeLabel() }}
+                    @endif
+                </p>
+            @endif
+
+            <a href="{{ route('info') }}#jam-buka" class="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-cream underline decoration-cream/30 underline-offset-4 transition hover:decoration-cream">
+                Lihat jam buka lengkap
+                <x-icon name="arrow-right" class="size-3.5" />
+            </a>
         </div>
 
         <div class="md:col-span-4">
             <h2 class="text-sm font-semibold text-cream/80">Temukan kami</h2>
-            <address class="mt-4 not-italic text-sm leading-relaxed text-cream/75">
-                {{ $profile->address }}
+            <address class="mt-4 not-italic text-[11px] font-semibold uppercase leading-relaxed tracking-[0.18em] text-cream/65">
+                Cigobang, Jenang — Majenang
             </address>
 
             <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
@@ -74,7 +83,7 @@
 
     <div class="border-t border-cream/10">
         <div class="mx-auto flex max-w-[1180px] flex-col gap-1 px-5 py-5 text-xs text-cream/60 sm:flex-row sm:items-center sm:justify-between md:px-8">
-            <p>&copy; {{ now()->year }} {{ $profile->name }} — Majenang, Cilacap.</p>
+            <p>&copy; {{ now()->year }} {{ $profile->name }}.</p>
             <p>{{ $profile->footerText }}</p>
         </div>
     </div>
