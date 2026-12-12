@@ -7,6 +7,8 @@
     <title>@yield('title', 'Dashboard') — {{ config('app.name') }}</title>
     <meta name="theme-color" content="#F8F3E9">
 
+    <x-favicon-links />
+
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>

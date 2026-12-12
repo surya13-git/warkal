@@ -183,6 +183,25 @@ class PublicPagesTest extends TestCase
             ->assertSee('https://wa.me/6281234567890', false);
     }
 
+    public function test_favicon_uses_the_store_mark_instead_of_the_default_laravel_icon(): void
+    {
+        $this->get(route('menu.index'))
+            ->assertOk()
+            ->assertSee('href="'.asset('favicon.svg').'"', false)
+            ->assertSee('href="'.asset('favicon.ico').'"', false)
+            ->assertDontSee('href="/favicon.ico"', false);
+    }
+
+    public function test_uploaded_favicon_takes_precedence_over_the_store_mark(): void
+    {
+        SiteSetting::put(SiteSetting::FAVICON_PATH, 'site/favicon.webp');
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('type="image/webp"', false)
+            ->assertDontSee('favicon.svg', false);
+    }
+
     public function test_menu_page_shows_add_to_cart_buttons(): void
     {
         $menu = Menu::query()->where('slug', 'kopi-susu-warkop-kali')->firstOrFail();

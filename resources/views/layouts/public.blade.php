@@ -22,11 +22,7 @@
     @endif
     <meta name="theme-color" content="#F8F3E9">
 
-    @if ($profile->faviconUrl())
-        <link rel="icon" type="image/webp" href="{{ $profile->faviconUrl() }}">
-    @else
-        <link rel="icon" href="/favicon.ico" sizes="any">
-    @endif
+    <x-favicon-links :url="$profile->faviconUrl()" />
 
     <meta property="og:type" content="{{ $ogType }}">
     <meta property="og:site_name" content="{{ $profile->name }}">
