@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Gallery;
 use App\Models\Menu;
 use App\Models\SiteSetting;
+use App\Services\StoreStatusService;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -180,6 +181,61 @@ class PublicPagesTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('https://wa.me/6281234567890', false);
+    }
+
+    public function test_menu_page_shows_add_to_cart_buttons(): void
+    {
+        $menu = Menu::query()->where('slug', 'kopi-susu-warkop-kali')->firstOrFail();
+
+        $this->get(route('menu.index'))
+            ->assertOk()
+            ->assertSee('action="'.route('cart.store', $menu).'"', false)
+            ->assertSee('aria-label="Tambah Kopi Susu Warkop Kali ke keranjang"', false);
+
+        $this->get(route('menu.show', $menu))
+            ->assertOk()
+            ->assertSeeText('Tambah ke keranjang');
+    }
+
+    public function test_home_page_does_not_show_add_to_cart_buttons(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee('aria-label="Tambah Kopi Susu Warkop Kali ke keranjang"', false);
+    }
+
+    public function test_cart_bar_appears_after_an_item_is_added(): void
+    {
+        $menu = Menu::query()->where('slug', 'kopi-susu-warkop-kali')->firstOrFail();
+
+        $this->post(route('cart.store', $menu), ['quantity' => 2]);
+
+        $this->get(route('menu.index'))
+            ->assertOk()
+            ->assertSeeText('2 item')
+            ->assertSeeText('Lihat keranjang')
+            ->assertSeeText('Rp 36.000');
+
+        $this->get(route('menu.show', $menu))
+            ->assertOk()
+            ->assertSeeText('2 item');
+    }
+
+    public function test_closed_store_shows_the_order_notice_and_blocks_cart_additions(): void
+    {
+        SiteSetting::put(SiteSetting::IS_TEMPORARILY_CLOSED, '1');
+        SiteSetting::put(SiteSetting::CLOSED_NOTE, 'Libur');
+
+        $menu = Menu::query()->where('slug', 'kopi-susu-warkop-kali')->firstOrFail();
+
+        $this->get(route('menu.index'))
+            ->assertOk()
+            ->assertSeeText(StoreStatusService::CLOSED_ORDER_MESSAGE)
+            ->assertSee('disabled', false);
+
+        $this->from(route('menu.index'))
+            ->post(route('cart.store', $menu), ['quantity' => 1])
+            ->assertSessionHas('error', StoreStatusService::CLOSED_ORDER_MESSAGE);
     }
 
     public function test_unknown_page_uses_the_custom_not_found_page(): void

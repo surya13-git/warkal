@@ -43,6 +43,8 @@ class SiteSettingController extends Controller
             SiteSetting::put($key, $data[$key] ?? null);
         }
 
+        SiteSetting::put(SiteSetting::DELIVERY_FEE, (string) (int) $data['delivery_fee']);
+
         $this->syncImage(
             request: $request,
             fileKey: 'hero_image',

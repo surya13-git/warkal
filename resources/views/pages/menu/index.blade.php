@@ -10,7 +10,7 @@
                 Menu
             </h1>
             <p class="mt-2 max-w-[46ch] text-[0.95rem] leading-relaxed text-espresso-soft">
-                Pilih kopi, minuman non-kopi, atau camilan. Klik menu untuk melihat detailnya.
+                Pilih menu, atur jumlahnya, lalu checkout lewat WhatsApp. Bisa diantar atau diambil di kedai.
             </p>
 
             <form method="GET" action="{{ route('menu.index') }}" role="search" class="relative mt-6 max-w-xl">
@@ -61,7 +61,9 @@
         </div>
     </section>
 
-    <section class="mx-auto max-w-[1180px] px-5 py-10 md:px-8 md:py-14">
+    <section class="mx-auto max-w-[1180px] px-5 pb-28 pt-10 md:px-8 md:pb-32 md:pt-14">
+        <x-order-closed-notice :status="$storeStatus" class="mb-6" />
+
         @if ($search !== '' || $activeCategory)
             <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
                 <p class="text-sm text-espresso-soft">
@@ -101,7 +103,7 @@
         @else
             <div class="grid grid-cols-2 gap-x-4 gap-y-9 md:grid-cols-3 md:gap-x-6 md:gap-y-12">
                 @foreach ($menus as $menu)
-                    <x-menu-card :menu="$menu" />
+                    <x-menu-card :menu="$menu" :cart-enabled="$storeStatus->isOpen()" />
                 @endforeach
             </div>
 
@@ -110,4 +112,6 @@
             </div>
         @endif
     </section>
+
+    <x-cart-bar :count="$cartCount" :subtotal="$cartSubtotal" />
 @endsection

@@ -50,6 +50,8 @@ class SiteSetting extends Model
 
     public const CLOSED_NOTE = 'closed_note';
 
+    public const DELIVERY_FEE = 'delivery_fee';
+
     public static function get(string $key, ?string $default = null): ?string
     {
         $value = static::query()->where('key', $key)->value('value');

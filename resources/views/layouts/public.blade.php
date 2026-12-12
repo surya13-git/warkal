@@ -82,6 +82,8 @@
 
     <x-site-header :profile="$profile" />
 
+    <x-public-flash />
+
     <x-bottom-nav />
 
     <main id="main">

@@ -11,6 +11,8 @@ use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\Admin\OpeningHourController;
 use App\Http\Controllers\Admin\SiteSettingController;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\GalleryController as PublicGalleryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InfoController;
@@ -26,6 +28,15 @@ Route::get('/menu', [PublicMenuController::class, 'index'])->name('menu.index');
 Route::get('/menu/{menu:slug}', [PublicMenuController::class, 'show'])->name('menu.show');
 Route::get('/galeri', PublicGalleryController::class)->name('gallery');
 Route::get('/info', InfoController::class)->name('info');
+
+Route::get('/keranjang', [CartController::class, 'index'])->name('cart.index');
+Route::post('/keranjang/{menu}', [CartController::class, 'store'])->name('cart.store');
+Route::patch('/keranjang/{menu}', [CartController::class, 'update'])->name('cart.update');
+Route::delete('/keranjang/{menu}', [CartController::class, 'destroy'])->name('cart.destroy');
+
+Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout.create');
+Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+Route::get('/checkout/selesai', [CheckoutController::class, 'success'])->name('checkout.success');
 
 Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::middleware('guest')->group(function (): void {

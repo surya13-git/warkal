@@ -12,6 +12,8 @@ use Illuminate\Support\Collection;
 
 final class StoreStatusService
 {
+    public const CLOSED_ORDER_MESSAGE = 'Mohon maaf toko sudah tutup, silakan pesan kembali nanti.';
+
     /**
      * Resolve the current opening status of the store.
      */

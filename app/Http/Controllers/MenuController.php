@@ -4,12 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Menu;
+use App\Services\CartService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class MenuController extends Controller
 {
+    public function __construct(private readonly CartService $cart) {}
+
     /**
      * Show the menu with optional search and category filter.
      */
@@ -40,11 +43,15 @@ class MenuController extends Controller
             ->paginate(12)
             ->withQueryString();
 
+        $cartSummary = $this->cart->summary();
+
         return view('pages.menu.index', [
             'categories' => $categories,
             'menus' => $menus,
             'activeCategory' => $activeCategory,
             'search' => $search,
+            'cartCount' => $cartSummary['count'],
+            'cartSubtotal' => $cartSummary['subtotal'],
         ]);
     }
 
@@ -59,14 +66,18 @@ class MenuController extends Controller
             ->with('category')
             ->where('category_id', $menu->category_id)
             ->whereKeyNot($menu->getKey())
-            ->whereHas('category', fn (Builder $query): Builder => $query->where('is_active', true))
+            ->whereHas('category', fn (Builder $query): Builder => $query->where('categories.is_active', true))
             ->ordered()
             ->limit(3)
             ->get();
 
+        $cartSummary = $this->cart->summary();
+
         return view('pages.menu.show', [
             'menu' => $menu,
             'related' => $related,
+            'cartCount' => $cartSummary['count'],
+            'cartSubtotal' => $cartSummary['subtotal'],
         ]);
     }
 }

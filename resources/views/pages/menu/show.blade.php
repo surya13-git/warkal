@@ -3,6 +3,7 @@
 @php
     $image = $menu->image_url;
     $imageAlt = $menu->image_alt ?: $menu->name;
+    $canOrder = $menu->is_available && $storeStatus->isOpen();
 @endphp
 
 @section('title', $menu->name.' — '.$profile->name)
@@ -23,7 +24,7 @@
         );
     @endphp
 
-    <article class="mx-auto max-w-[1180px] px-5 py-8 md:px-8 md:py-12">
+    <article id="menu-{{ $menu->getKey() }}" class="mx-auto max-w-[1180px] scroll-mt-24 px-5 pb-28 pt-8 md:px-8 md:pb-32 md:pt-12">
         <a
             href="{{ route('menu.index', ['kategori' => $menu->category->slug]) }}"
             class="inline-flex items-center gap-1.5 text-sm font-medium text-espresso-soft transition hover:text-espresso"
@@ -31,6 +32,8 @@
             <x-icon name="chevron-left" class="size-4" />
             Menu {{ $menu->category->name }}
         </a>
+
+        <x-order-closed-notice :status="$storeStatus" class="mt-5" />
 
         <div class="mt-6 grid gap-8 md:grid-cols-12 md:gap-12">
             <div class="md:col-span-7">
@@ -91,12 +94,42 @@
                 </p>
 
                 <div class="mt-6 flex flex-wrap gap-3">
+                    <form method="POST" action="{{ route('cart.store', $menu) }}" class="flex flex-wrap items-center gap-3">
+                        @csrf
+
+                        <div class="flex h-12 items-center rounded-full border border-espresso/25 bg-paper focus-within:border-espresso/60">
+                            <label for="menu-quantity" class="sr-only">Jumlah {{ $menu->name }}</label>
+                            <input
+                                id="menu-quantity"
+                                type="number"
+                                name="quantity"
+                                value="{{ old('quantity', 1) }}"
+                                min="1"
+                                max="20"
+                                inputmode="numeric"
+                                @disabled(! $canOrder)
+                                class="h-full w-16 rounded-full bg-transparent pl-4 text-sm font-semibold tabular-nums text-espresso focus:outline-none disabled:cursor-not-allowed disabled:text-muted"
+                            >
+                        </div>
+
+                        <button
+                            type="submit"
+                            @disabled(! $canOrder)
+                            class="inline-flex min-h-12 items-center gap-2 rounded-full bg-terracotta px-5 text-sm font-semibold text-white transition hover:bg-terracotta-ink disabled:cursor-not-allowed disabled:bg-line disabled:text-muted"
+                        >
+                            <x-icon name="plus" class="size-4" />
+                            {{ $menu->is_available ? 'Tambah ke keranjang' : 'Sedang habis' }}
+                        </button>
+                    </form>
+                </div>
+
+                <div class="mt-3 flex flex-wrap gap-3">
                     @if ($whatsappUrl)
                         <a
                             href="{{ $whatsappUrl }}"
                             target="_blank"
                             rel="noopener"
-                            class="inline-flex min-h-12 items-center gap-2 rounded-full bg-terracotta px-5 text-sm font-semibold text-white transition hover:bg-terracotta-ink"
+                            class="inline-flex min-h-12 items-center gap-2 rounded-full border border-espresso/25 px-5 text-sm font-semibold text-espresso transition hover:border-espresso/60 hover:bg-paper"
                         >
                             <x-icon name="whatsapp" class="size-4" />
                             {{ $menu->is_available ? 'Tanya lewat WhatsApp' : 'Tanya ketersediaan' }}
@@ -104,7 +137,7 @@
                     @else
                         <a
                             href="{{ route('info') }}"
-                            class="inline-flex min-h-12 items-center gap-2 rounded-full bg-terracotta px-5 text-sm font-semibold text-white transition hover:bg-terracotta-ink"
+                            class="inline-flex min-h-12 items-center gap-2 rounded-full border border-espresso/25 px-5 text-sm font-semibold text-espresso transition hover:border-espresso/60 hover:bg-paper"
                         >
                             Lihat info kontak
                             <x-icon name="arrow-right" class="size-4" />
@@ -137,10 +170,12 @@
 
                 <div class="mt-5 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6">
                     @foreach ($related as $relatedMenu)
-                        <x-menu-card :menu="$relatedMenu" />
+                        <x-menu-card :menu="$relatedMenu" :cart-enabled="$storeStatus->isOpen()" />
                     @endforeach
                 </div>
             </section>
         @endif
     </article>
+
+    <x-cart-bar :count="$cartCount" :subtotal="$cartSubtotal" />
 @endsection

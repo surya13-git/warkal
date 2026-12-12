@@ -46,6 +46,8 @@ class SiteSettingRequest extends FormRequest
             'meta_description' => ['nullable', 'string', 'max:300'],
             'footer_text' => ['nullable', 'string', 'max:160'],
 
+            'delivery_fee' => ['required', 'integer', 'min:0', 'max:1000000'],
+
             'hero_image' => ['nullable', 'file', 'max:5120', new SupportedImage],
             'hero_image_mobile' => ['nullable', 'file', 'max:5120', new SupportedImage],
             'hero_image_alt' => ['nullable', 'string', 'max:160', Rule::requiredIf($hasHero)],
@@ -76,6 +78,10 @@ class SiteSettingRequest extends FormRequest
             'closed_note.required' => 'Tulis alasan atau catatan saat mengaktifkan tutup sementara.',
             'maps_url.starts_with' => 'Tautan lokasi harus dimulai dengan https://.',
             'maps_embed_url.regex' => 'Tempelkan URL embed resmi Google Maps (https://www.google.com/maps/...).',
+            'delivery_fee.required' => 'Isi ongkir antar, gunakan 0 untuk gratis.',
+            'delivery_fee.integer' => 'Ongkir antar harus berupa angka bulat.',
+            'delivery_fee.min' => 'Ongkir antar tidak boleh negatif.',
+            'delivery_fee.max' => 'Ongkir antar maksimal Rp 1.000.000.',
         ];
     }
 

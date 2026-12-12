@@ -34,6 +34,7 @@ class SiteSettingSeeder extends Seeder
             SiteSetting::FOOTER_TEXT => 'Dibuat untuk dinikmati pelan-pelan.',
             SiteSetting::IS_TEMPORARILY_CLOSED => '0',
             SiteSetting::CLOSED_NOTE => null,
+            SiteSetting::DELIVERY_FEE => '0',
         ];
 
         foreach ($settings as $key => $value) {

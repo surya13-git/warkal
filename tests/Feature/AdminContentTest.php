@@ -281,6 +281,7 @@ class AdminContentTest extends TestCase
             'hero_image_alt' => 'Suasana kedai',
             'logo' => $this->fakeImage('png'),
             'favicon' => $this->fakeImage('png'),
+            'delivery_fee' => 7500,
             'is_temporarily_closed' => '1',
             'closed_note' => 'Libur nasional',
         ])->assertRedirect(route('admin.settings.edit'));
@@ -297,6 +298,7 @@ class AdminContentTest extends TestCase
 
         $this->assertSame('1', SiteSetting::get(SiteSetting::IS_TEMPORARILY_CLOSED));
         $this->assertSame('Libur nasional', SiteSetting::get(SiteSetting::CLOSED_NOTE));
+        $this->assertSame('7500', SiteSetting::get(SiteSetting::DELIVERY_FEE));
 
         $this->get('/')->assertSeeText('Tutup sementara — Libur nasional');
     }
@@ -306,6 +308,7 @@ class AdminContentTest extends TestCase
         $this->put(route('admin.settings.update'), [
             'store_name' => 'Warkop Kali Majenang',
             'address' => 'Majenang',
+            'delivery_fee' => 0,
             'is_temporarily_closed' => '1',
         ])->assertSessionHasErrors('closed_note');
     }
@@ -315,9 +318,34 @@ class AdminContentTest extends TestCase
         $this->put(route('admin.settings.update'), [
             'store_name' => 'Warkop Kali Majenang',
             'address' => 'Majenang',
+            'delivery_fee' => 0,
             'maps_url' => 'javascript:alert(1)',
             'maps_embed_url' => 'https://example.com/embed',
         ])->assertSessionHasErrors(['maps_url', 'maps_embed_url']);
+    }
+
+    public function test_settings_validate_the_delivery_fee(): void
+    {
+        $this->get(route('admin.settings.edit'))
+            ->assertOk()
+            ->assertSeeText('Ongkir antar (Rp)');
+
+        $this->put(route('admin.settings.update'), [
+            'store_name' => 'Warkop Kali Majenang',
+            'address' => 'Majenang',
+        ])->assertSessionHasErrors('delivery_fee');
+
+        $this->put(route('admin.settings.update'), [
+            'store_name' => 'Warkop Kali Majenang',
+            'address' => 'Majenang',
+            'delivery_fee' => -1,
+        ])->assertSessionHasErrors('delivery_fee');
+
+        $this->put(route('admin.settings.update'), [
+            'store_name' => 'Warkop Kali Majenang',
+            'address' => 'Majenang',
+            'delivery_fee' => 1000001,
+        ])->assertSessionHasErrors('delivery_fee');
     }
 
     public function test_admin_can_update_opening_hours(): void

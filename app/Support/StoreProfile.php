@@ -28,6 +28,7 @@ final readonly class StoreProfile
         public ?string $logoPath,
         public ?string $faviconPath,
         public string $footerText,
+        public int $deliveryFee,
     ) {}
 
     public static function fromSettings(): self
@@ -54,6 +55,7 @@ final readonly class StoreProfile
             logoPath: $settings[SiteSetting::LOGO_PATH] ?? null,
             faviconPath: $settings[SiteSetting::FAVICON_PATH] ?? null,
             footerText: (string) ($settings[SiteSetting::FOOTER_TEXT] ?? 'Dibuat untuk dinikmati pelan-pelan.'),
+            deliveryFee: max(0, (int) ($settings[SiteSetting::DELIVERY_FEE] ?? 0)),
         );
     }
 

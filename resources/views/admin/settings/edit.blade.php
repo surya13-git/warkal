@@ -74,6 +74,27 @@
 
         <section class="space-y-5 rounded-card border border-line bg-paper p-5 sm:p-6">
             <div>
+                <h2 class="font-display text-xl leading-tight">Pesanan dan pengantaran</h2>
+                <p class="mt-1 text-sm text-espresso-soft">
+                    Pesanan masuk lewat WhatsApp dan tidak disimpan di database. Ongkir hanya berlaku untuk pesanan antar.
+                </p>
+            </div>
+
+            <x-admin.field
+                name="delivery_fee"
+                type="number"
+                label="Ongkir antar (Rp)"
+                :value="$value(SiteSetting::DELIVERY_FEE, '0')"
+                min="0"
+                max="1000000"
+                step="500"
+                required
+                hint="Isi 0 untuk gratis ongkir. Pelanggan tetap bisa memilih ambil sendiri tanpa ongkir."
+            />
+        </section>
+
+        <section class="space-y-5 rounded-card border border-line bg-paper p-5 sm:p-6">
+            <div>
                 <h2 class="font-display text-xl leading-tight">Media</h2>
                 <p class="mt-1 text-sm text-espresso-soft">Semua gambar otomatis dikonversi ke WebP. SVG dan HEIC ditolak.</p>
             </div>

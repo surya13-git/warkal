@@ -81,3 +81,31 @@ document.querySelectorAll('[data-confirm]').forEach((element) => {
         }
     });
 });
+
+const checkoutForm = document.querySelector('[data-checkout-form]');
+
+if (checkoutForm) {
+    const radios = checkoutForm.querySelectorAll('[data-order-type-input]');
+    const address = checkoutForm.querySelector('[data-delivery-address]');
+    const deliveryRow = checkoutForm.querySelector('[data-delivery-row]');
+    const total = checkoutForm.querySelector('[data-order-total]');
+
+    const syncOrderType = () => {
+        const selected = checkoutForm.querySelector('[data-order-type-input]:checked');
+        const isDelivery = selected?.value === 'delivery';
+
+        address?.classList.toggle('hidden', !isDelivery);
+        address?.querySelectorAll('input, textarea').forEach((input) => {
+            input.disabled = !isDelivery;
+        });
+
+        deliveryRow?.classList.toggle('hidden', !isDelivery);
+
+        if (total) {
+            total.textContent = isDelivery ? total.dataset.deliveryTotal : total.dataset.pickupTotal;
+        }
+    };
+
+    radios.forEach((radio) => radio.addEventListener('change', syncOrderType));
+    syncOrderType();
+}
